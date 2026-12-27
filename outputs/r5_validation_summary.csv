@@ -1,0 +1,6 @@
+criterion,value,threshold,pass
+"L1 Kendall tau, W2 vs W0 footprint scores",0.918,>= 0.80,True
+"L1b Kendall tau, W1 (2013-22) vs W0",0.858,descriptive,info
+"L3 RMSE of D, 4 / 7 / 10-year windows",0.043 / 0.037 / 0.033,report,info
+P1 pipeline check: D_DMC vs resource productivity,0.829,>= 0.85,False
+Number of D-vs-circularity correlations with CI excluding 0,2 of 11,claim only those,info

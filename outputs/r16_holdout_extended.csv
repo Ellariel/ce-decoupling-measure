@@ -1,0 +1,5 @@
+design,sample,n,rho,ci90_lo,ci90_hi
+H-A,all 44,44,0.174,-0.084,0.422
+H-A,added 13 only,13,0.632,0.23,0.847
+H-B,all 44,44,0.159,-0.111,0.403
+H-B,added 13 only,13,0.731,0.421,0.899

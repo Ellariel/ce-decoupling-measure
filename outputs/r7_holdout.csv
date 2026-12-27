@@ -1,0 +1,6 @@
+predictor,n,spearman_with_T,ci90_lo,ci90_hi
+"D (proposed, mean3)",31,-0.257,-0.562,0.073
+trend-area (Valko 2010-16),31,-0.125,-0.435,0.192
+-slope of log intensity 2010-16,31,-0.249,-0.573,0.088
+D with last-year baseline,31,-0.099,-0.383,0.191
+-change in log footprint,31,-0.284,-0.536,0.009

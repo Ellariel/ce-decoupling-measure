@@ -1,0 +1,26 @@
+# latex stuff
+*.aux
+*.fdb*
+*.log
+*.synctex*
+*.out
+*.fls
+*.bbl
+*.blg
+references/
+
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Data and notebook artefacts
+# data/raw/
+.ipynb_checkpoints/

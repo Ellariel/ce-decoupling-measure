@@ -1,0 +1,32 @@
+iso_code,country,D,footprint_change_pt,change_lo90,change_hi90,type
+AUS,Australia,0.106,0.023,0.001,0.07,relative
+AUT,Austria,0.08,-0.025,-0.04,0.003,absolute (point)
+BEL,Belgium,0.079,-0.024,-0.04,0.014,absolute (point)
+CAN,Canada,0.122,-0.027,-0.078,0.033,absolute (point)
+CZE,Czechia,0.125,-0.029,-0.048,0.009,absolute (point)
+DEU,Germany,0.094,-0.017,-0.043,0.008,absolute (point)
+DNK,Denmark,0.016,0.066,0.031,0.145,relative
+ESP,Spain,0.189,-0.16,-0.217,-0.086,absolute (90% evidence)
+EST,Estonia,0.017,0.161,0.068,0.211,relative
+FIN,Finland,0.133,-0.115,-0.165,-0.054,absolute (90% evidence)
+FRA,France,0.093,-0.042,-0.074,-0.01,absolute (90% evidence)
+GBR,United Kingdom,0.021,0.087,0.033,0.127,relative
+GRC,Greece,0.11,-0.195,-0.219,-0.169,absolute (90% evidence)
+HUN,Hungary,-0.137,0.3,0.097,0.369,none
+IRL,Ireland,0.091,0.288,0.177,0.329,relative
+ITA,Italy,0.21,-0.218,-0.232,-0.159,absolute (90% evidence)
+JPN,Japan,0.098,-0.039,-0.056,0.01,absolute (point)
+KOR,South Korea,0.064,0.093,0.041,0.177,relative
+LTU,Lithuania,0.117,0.076,0.021,0.154,relative
+LUX,Luxembourg,0.127,-0.01,-0.031,0.053,absolute (point)
+LVA,Latvia,0.052,0.114,0.008,0.236,relative
+MEX,Mexico,0.052,0.055,0.019,0.079,relative
+NLD,Netherlands,0.053,0.009,-0.07,0.053,relative
+NOR,Norway,0.039,0.053,-0.011,0.099,relative
+POL,Poland,0.221,-0.086,-0.119,0.024,absolute (point)
+PRT,Portugal,0.179,-0.173,-0.211,-0.085,absolute (90% evidence)
+SVK,Slovakia,0.094,0.024,-0.073,0.113,relative
+SVN,Slovenia,0.134,-0.071,-0.114,-0.029,absolute (90% evidence)
+SWE,Sweden,0.053,0.046,-0.008,0.097,relative
+TUR,Turkey,0.242,0.016,-0.087,0.115,relative
+USA,United States,0.034,0.086,0.054,0.112,relative

@@ -1,0 +1,16 @@
+criterion,value,threshold,pass
+A  adopted estimator (rule),last1,"lowest RMSE, |bias|<0.01",reported
+"A  RMSE of D, adopted vs round-1 style (mean3)",0.042 vs 0.045,adopted lower,True
+"A  ranking accuracy (Spearman vs truth), adopted vs mean3 (info)",0.777 vs 0.867,info,info
+B1 coverage of 90% interval,0.824,0.85-0.95,False
+"B1′ calibrated interval coverage (independent sim, post hoc)",0.892,0.85-0.95,True
+B2′ calibrated placebo false-positive rate (post hoc),0.032,<= 0.10,True
+B2 placebo false-positive rate (with shocks),0.04,<= 0.10,True
+B2 placebo false-positive rate (no shocks),0.016,<= 0.10,True
+"C  Spearman(D_additional, true acceleration)",0.56,>= 0.5,True
+"D1 holdout mean Spearman, D","0.394 [0.22, 0.52]",>= 0.20 and CI lo > 0,True
+D2 holdout: D >= original trend-area,0.394 vs 0.469,D >= original,False
+D3 holdout: D vs naive slope (info only),0.394 vs 0.473,info,info
+"E1 base-split reliability, adopted estimator",n/a,>= 0.70,not applicable (one-year baseline cannot be split)
+E1 supplementary: ols7 / 6-yr mean base-split,0.95 / 0.96,>= 0.70,info
+E2 eval-split reliability (info only),0.963,info,info

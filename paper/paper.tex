@@ -1,0 +1,850 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\captionsetup{font=small}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+\title{Decoupled, but is it enough?\\ Assessing material-footprint decoupling against policy-inspired benchmarks}
+%\author{}
+\author{Danila Valko\\
+\emph{Carl von Ossietzky Universit\"at Oldenburg, Germany}
+\\
+\emph{OFFIS -- Institute for Information Technology, Germany}
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Decoupling indicators are widely used to monitor whether environmental pressures grow more slowly than economic output. Evidence of decoupling does not establish, however, whether estimated improvements are statistically distinguishable, whether countries can be reliably compared, or whether the observed pace is sufficient to meet material-use objectives. We develop and evaluate a framework for these three questions using material-footprint and GDP data for 31 OECD countries.
+
+Methodologically, we use a period-based formulation of the OECD decoupling ratio and compare it with end-point, elasticity-ratio and output-effect formulations in simulations with known reference values. Under the reference simulation design, the period-based score recovers country differences most accurately (Spearman correlation with the true scores 0.84, against 0.74, 0.41 and 0.61), and calibrated 90\% time-series intervals reach 0.88 coverage. A true score difference of about 0.10 is nevertheless required for a correct ordering probability of 0.975, so fine-grained rankings may overstate the resolution supported by the data, and we report broad performance tiers instead.
+
+For 2013--2019 relative to 2010--2012, 30 countries have positive decoupling scores, and the calibrated interval excludes zero for 24. Fifteen countries record a lower mean material footprint, seven of which meet the 90\% evidence criterion for absolute decoupling. Historical intensity declines, expressed as annual rates, are compared with six illustrative, policy-inspired footprint benchmarks. Under 1\% annual GDP growth, 24--25 countries are not compatible with each of the Flemish-, Japanese-, German- and Austrian-type scenarios; the Dutch-type benchmark is indeterminate for most countries and 15 are already below the Finnish-type benchmark. Compatibility depends on assumed GDP growth, and stronger early decoupling does not reliably predict stronger later relative performance.
+
+Monitoring should therefore separate the measurement of decoupling from the reliability of country comparisons and from the adequacy of progress against explicit objectives. 
+%The contribution is methodological: simulation-based validation, uncertainty and resolution assessment, and a conditional comparison with targets, built on existing indicator concepts rather than a new index. Historical decoupling is evidence of period-specific change, and benchmark compatibility is a conditional scenario comparison, not a forecast.
+% Previous abstract:
+%Decoupling indicators show whether environmental pressures grow more slowly than GDP, but do not establish whether the observed improvement is reliably distinguishable across countries or sufficiently rapid to reach a material-use objective. We address these questions using material-footprint and GDP data for 31 OECD countries and a period-based formulation of the OECD decoupling ratio. In simulations with a known period-level reference quantity, the score recovers country differences more accurately than the end-point, elasticity-ratio and output-effect formulations examined (Spearman correlation with the true scores: 0.84, compared with 0.74, 0.41 and 0.61, respectively). Calibrated 90\% time-series intervals achieve 0.88 coverage under the reference simulation design. However, a true score difference of approximately 0.10 is required for a correct ordering probability of 0.975 under that design, limiting the interpretation of fine-grained rankings.
+%
+%For 2013--2019 relative to 2010--2012, 30 countries have positive decoupling scores, and the interval excludes zero for 24. Fifteen record a lower mean material footprint, seven of which meet the 90\% evidence criterion for absolute decoupling. We translate historical intensity declines into annual rates and compare them with six illustrative footprint benchmarks. Under 1\% annual GDP growth, 24--25 countries are classified as not compatible with each of the Flemish-, Japanese-, German- and Austrian-type scenarios. The Dutch-type benchmark is indeterminate for most countries, and 15 are already below the Finnish-type benchmark. Compatibility depends on assumed GDP growth, while stronger early decoupling does not reliably predict stronger later relative performance. Historical decoupling should therefore be interpreted as evidence of period-specific change, and adequacy as a conditional scenario comparison rather than a forecast.
+\end{abstract}
+
+\noindent\textbf{Keywords:} decoupling; material footprint; target adequacy; uncertainty; simulation validation; OECD countries
+
+\section{Introduction}
+Material use is a central pressure addressed by resource and environmental policy. Progress is frequently assessed through decoupling indicators that compare changes in material use with changes in economic output. Such indicators distinguish economies in which material use grows more slowly than GDP from those in which it falls despite continued economic growth. However, establishing that decoupling has occurred does not establish how large the improvement is, how confidently countries can be distinguished, or whether the observed pace is sufficient to reach a specified material-use objective.
+
+These questions correspond to three levels of inference. The first is \emph{measurement}: how reliably can changes in material-footprint intensity be estimated from short and variable annual series? The second is \emph{discrimination}: which differences between countries are sufficiently large to support a reliable comparison? The third is \emph{adequacy}: would the observed improvement in material intensity, if sustained under a stated economic growth path, be sufficient to reach a given footprint benchmark? Each question requires information that is not supplied by answering the preceding one. A positive decoupling score need not imply a statistically distinguishable reduction, a precisely determined country rank or an adequate rate of progress.
+
+\emph{Measurement.} Existing formulations range from the OECD factor \cite{oecd} and Tapio's elasticity \cite{tapio} to fixed-base and output-effect variants \cite{dong,dm}, log-based indices \cite{ctg}, elasticity regressions \cite{regueiro} and measures based on the area between normalised GDP and impact trends \cite{valko}. These formulations differ in their numerical properties and in the quantities they emphasise. Elasticity-based measures can become unstable when changes in GDP are small \cite{regueiro}, while comparisons based on individual benchmark years can be sensitive to transitory fluctuations. Such concerns motivate period aggregation, but do not establish the magnitude of the resulting improvement in accuracy. We therefore evaluate alternative formulations in simulations in which the period-level change in material intensity is known. The objective is not to identify a universally superior indicator, but to determine which formulations most reliably recover the quantity relevant to this study under the specified conditions.
+
+\emph{Discrimination.} Even an accurate estimator need not support precise comparisons between countries. When differences are of a similar magnitude to estimation uncertainty, a complete ranking can imply more precision than the data contain. Uncertainty about an individual score and uncertainty about the ordering of two countries are distinct. We therefore complement country-specific intervals with a measure of cross-country resolution: the difference in underlying scores required to order two countries correctly with a specified probability. This distinction motivates reporting broad tiers rather than treating neighbouring point estimates as substantively different.
+
+\emph{Adequacy.} Decoupling is a relative measure, whereas many policy objectives are expressed as absolute footprint levels or per-capita targets. A reduction in material intensity can coexist with an increasing footprint if economic output grows sufficiently rapidly. Conversely, the same rate of intensity decline may be adequate under one growth path but insufficient under another. Assessing adequacy therefore requires a common rate metric and explicit assumptions about GDP growth, population and target levels. The resulting comparison indicates what would follow if a historical rate were sustained; it does not predict whether that rate will persist.
+
+We apply this framework to 31 OECD countries. The analysis distinguishes relative from absolute decoupling, compares historical rates with illustrative, policy-inspired benchmarks, and examines whether stronger historical decoupling is associated with stronger subsequent relative performance. As a supplementary question, we examine associations with conventional circularity indicators. Circularity concerns the organisation of material flows, whereas decoupling concerns the relationship between material use and economic output; the two should not be assumed to provide interchangeable information.
+
+The paper makes three contributions:
+\begin{enumerate}
+\item We provide a simulation-based comparison of alternative formulations against a known period-level quantity, quantifying the gains associated with period aggregation under the conditions examined.
+\item We distinguish uncertainty about individual estimates from the resolution of cross-country comparisons, and use the resulting evidence to assess which forms of country-level reporting are justified.
+\item We translate achieved decoupling into annual rates comparable with illustrative footprint requirements, separating the occurrence of decoupling from its conditional adequacy and examining sensitivity to economic growth and persistence.
+\end{enumerate}
+
+Section~\ref{sec:rw} reviews existing measures and accounting choices. Section~\ref{sec:methods} introduces the data, estimator, uncertainty procedure, simulation design and benchmark framework. Section~\ref{sec:results} presents the statistical and empirical findings. Section~\ref{sec:disc} discusses their implications for monitoring and interpretation, and Section~\ref{sec:concl} concludes.
+
+\section{Related work and critique of current approaches}\label{sec:rw}
+\subsection{Indicator families and their documented weaknesses}
+
+Decoupling formulations need not estimate the same underlying quantity. For this study, the quantity of interest is the proportional change in aggregate material-footprint intensity between a reference period and an evaluation period. This choice reflects the subsequent objective of comparing achieved changes in material intensity with those required by a footprint benchmark. The relevant question is therefore not whether an indicator is useful in general, but whether it reliably recovers this period-level quantity from the available annual data.
+
+Two sources of variation complicate this task. Annual material footprints and economic output fluctuate for reasons that may have little to do with sustained changes in intensity, and the choice of individual benchmark years can make a two-point comparison sensitive to transitory shocks. Period aggregation can reduce this sensitivity, but its benefits depend on the observation window and the temporal dependence of fluctuations. These trade-offs motivate the simulations in Section~\ref{sec:sim}.
+
+Decoupling indicators differ mainly in how many observations enter the comparison and in whether GDP appears as a ratio, a difference or a regression term. Table~\ref{tab:rw} summarises the families in use, the weaknesses attributed to them in the literature, and what we found when each was computed on the same footprint data. The OECD decoupling factor is the ratio of the pressure--GDP intensity at two points in time; its complement, the decoupling ratio, is positive when decoupling occurred \cite{oecd,regueiro}. Tapio's elasticity divides the relative change of the pressure by that of GDP and sorts the result into eight states \cite{tapio}. Casadio Tarabusi and Guarini test the OECD factor, Tapio's elasticity and the index of Lu et al.\ \cite{lu} against axioms, find defects in the elasticity-type indices, and propose log-based indices $D_N$ and $D_P$ \cite{ctg}. Diakoulaki and Mandaraka express decoupling as the share of the output effect offset by reduction efforts \cite{dm}. Dong et al.\ replace Tapio's year-on-year change by the change since a fixed base year \cite{dong}. Regueiro-Ferreira and Alonso-Fern\'andez add an IPAT/STIRPAT log--log elasticity and compare all of them on EU-15 material data \cite{regueiro}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Indicator & Known weakness from the literature & What we found on the same footprint data\\
+\midrule
+Area between linear trends \cite{valko} & Depends on the horizon & Ranking of countries changes with the chosen horizon (Kendall $\tau$ between the ranking for horizon 2019 and those for 2030 and 2050: 0.87 and 0.78)\\
+OECD factor and ratio \cite{oecd,regueiro} & Bounded; no absolute/relative distinction; loses variability when computed from two points \cite{ctg,regueiro} & On period means the ranking is the same as that of $D$ ($\tau=0.98$) and equally accurate in simulation; on two end points it recovers the true ranking worse (Spearman 0.74 against 0.84 for $D$)\\
+Tapio elasticity \cite{tapio} & Volatile when GDP barely changes \cite{regueiro} & Annual version: the ranking of one year hardly predicts the next (mean $\tau$ between consecutive years $-0.07$); period-mean version: recovers the true ranking poorly in simulation (Spearman 0.41)\\
+Fixed-base elasticity \cite{dong} & Still a ratio of two changes & Ranking fairly stable from year to year (mean $\tau$ 0.61), but the ratio itself jumps when GDP growth is small\\
+Log indices $D_N$, $D_P$ \cite{ctg} & Axiomatically better; $D_N$ ranks as the OECD factor & Same ranking as $D$ ($\tau=0.98$, 2013--19 against 2010--12)\\
+Output-effect index \cite{dm} & Divides by the output effect & Values range from $-1$ to 26 across countries because the divisor is near zero where GDP barely grows; recovers the true ranking only moderately in simulation (Spearman 0.61)\\
+Log--log elasticity \cite{regueiro} & Unsuited to short periods \cite{regueiro} & Ranks countries differently from $D$ ($\tau=0.27$ over 2010--19; we expected at least 0.60)\\
+\bottomrule
+\end{tabularx}
+\caption{Existing indicators, their documented weaknesses and the result of computing them on the same data. All numbers from our own runs. Kendall $\tau$ measures how similarly two rankings of the 31 countries are ordered (1 identical, 0 unrelated); ``Spearman'' is the rank correlation between an estimated and the true score in simulation, where our score $D$ reaches 0.84. The cited studies do not establish comparative accuracy against the period-level reference quantity used here (Appendix~\ref{app:vs}).}\label{tab:rw}
+\end{table}
+
+Two conclusions follow from Table~\ref{tab:rw}. First, the weaknesses that the literature identifies are not only conceptual: they reappear as instability when the indicators are computed on a common footing, since the annual elasticity gives a rank correlation of $-0.07$ between consecutive years and the short-period log--log elasticity correlates at only $\tau=0.27$ with $D$. Second, the cited studies do not establish how accurately the formulations recover the particular period-level quantity considered here, or how uncertain an individual country's estimate is under our observation conditions. That is the question Section~\ref{sec:unc} takes up for our own score, and the reason the comparison in Table~\ref{tab:rw} reports simulated accuracy alongside rank agreement.
+
+
+\subsection{Accounting basis, empirical evidence and research gap}
+\label{sec:gap}
+
+The interpretation of decoupling depends not only on the indicator used but also on the accounting basis on which it is computed. Territorial indicators such as domestic material consumption and consumption-based indicators such as the material footprint can give opposite answers: the former reflects materials consumed within national production and consumption boundaries, whereas the latter includes the materials embodied in trade \cite{wiedmann}. For the EU-15 over 1970--2018, up to seven countries achieve absolute decoupling on a territorial basis, but only Germany does so on a footprint basis \cite{regueiro}. Because the economies compared here differ substantially in the composition of their imports and exports, we use the material footprint throughout and report how far results based on domestic extraction (Section~\ref{sec:res.countries}) and domestic material consumption (Appendix~\ref{app:choices}) diverge from it.
+
+Against this accounting background, the empirical literature provides a relatively consistent picture. Systematic reviews find that relative decoupling is frequent, whereas sustained absolute decoupling is rare \cite{haberl,wiedenhofer}, and evidence for global, absolute and sufficiently rapid economy-wide decoupling remains limited \cite{vaden}. Where policy targets are quantified, the reductions required to meet climate ambitions substantially exceed the rates observed in practice \cite{hickel}. These findings shift the emphasis from whether decoupling occurs to whether it proceeds at a pace consistent with a stated ambition. They also underline the importance of distinguishing between the occurrence of decoupling and its adequacy.
+
+The methodological literature reviewed in Table~\ref{tab:rw}, however, does not fully address this distinction. Among the indicator studies considered here (we did not conduct a systematic search), we found none that combines validation against a known truth, an uncertainty statement for individual country estimates, and translation of the estimated decoupling into the rate required by a stated target. Although these elements exist separately, their combination is necessary to assess not only how reliably decoupling can be measured, but also what differences between countries can be resolved and whether the observed improvement is sufficient.
+
+The consequences of this gap are evident in Table~\ref{tab:rw}. Annual elasticities, two-point comparisons and short-period regressions have been criticised on conceptual grounds, yet the extent to which these weaknesses affect ranking accuracy has not been quantified against a known truth. We therefore retain these approaches as comparators in the simulations reported in Section~\ref{sec:sim}. Our score is deliberately not a new index: it is the OECD decoupling ratio computed on period means, chosen as a candidate for validation, uncertainty quantification and translation into an annual intensity decline. Appendix~\ref{app:vs} sets out this choice against the alternatives. Together, these steps connect the measurement of decoupling with its interpretation across countries and its adequacy relative to a benchmark.
+
+
+
+\section{Data and methods}\label{sec:methods}
+
+The analysis is organised around three inferential tasks. First, we estimate the change in material-footprint intensity between reference and evaluation periods. Second, we quantify the uncertainty of individual estimates and evaluate the extent to which differences between countries can be resolved. Third, we express achieved intensity changes as annual rates and compare them with the rates required under explicit footprint and GDP-growth scenarios.
+
+The empirical estimates describe changes in the reported series. The simulations evaluate recovery of a known period-level quantity under controlled conditions. The benchmark analysis constructs conditional comparisons using the empirical estimates. These components serve different purposes and should not be interpreted as providing interchangeable evidence.
+
+
+The methodology follows three steps. First, we measure achieved decoupling using material-footprint and GDP data and quantify the uncertainty and cross-country resolution of the resulting score (Sections~\ref{sec:score} and \ref{sec:unc}). Second, we evaluate the measurement procedure in simulations where the true degree of decoupling is known (Section~\ref{sec:sim}). Third, we translate footprint benchmarks into required annual rates of intensity decline and compare these with the rates implied by the observed scores (Section~\ref{sec:bench}). Section~\ref{sec:status} distinguishes choices specified before inspecting the data from those made during the analysis.
+
+\subsection{Data}\label{sec:data}
+
+The analysis covers 31 of the 38 OECD member countries for which complete material-footprint 
+and GDP series are available for 2010--2024\footnote{The OECD members are the starting population on which the OECD decoupling ratio is based; 
+Chile, Colombia, Costa Rica, Iceland, Israel, New Zealand and Switzerland are not covered by the Eurostat footprint table 
+and are therefore excluded for lack of data. Appendix~\ref{app:ext} repeats the main analysis with 13 further countries that the same table reports.}. 
+Material pressure is measured by raw material consumption (RMC), 
+or the material footprint, from Eurostat. Economic output is measured by GDP at purchasing power parity 
+in constant international dollars, using the World Bank series as the primary source 
+and Our World in Data (OWID) as a cross-check. Population data from OWID are used to express footprint 
+benchmarks in per-capita terms. For the analysis of circularity, we use three Eurostat indicators: 
+the circular material use rate (22 countries), 
+the recycling rate of municipal waste (23--24 countries, depending on availability) 
+and resource productivity (24 countries). Data sources and access details are provided in 
+the Data and code availability statement.
+
+The base period is 2010--2012, and the main evaluation period is 2013--2019. 
+An extended evaluation window additionally includes 2022--2024. The most recent of these observations carry Eurostat's ``i'' flag and may be provisional; they enter only the extended-window checks and the holdout outcome windows, while the main results use 2013--2019 only. 
+The years 2020--2021 are excluded throughout to prevent the exceptional disruption associated with 
+the pandemic from directly affecting either the base or the evaluation period. 
+
+The temporal coverage and quality of the data motivate two features of the measurement design. First, the available footprint series restrict the base period to three years. Second, the uncertainty associated with recent observations motivates ending the main evaluation period in 2019, while retaining 2022--2024 for the extended analysis. Rather than relying on individual benchmark years, we aggregate observations within the base and evaluation periods. This reduces sensitivity to year-specific fluctuations and provides the basis for the period-level score introduced below.
+
+
+
+
+\subsection{Measuring material-footprint decoupling with period aggregates}
+\label{sec:score}
+
+We measure achieved decoupling as the proportion of the material footprint avoided relative to a counterfactual in which material intensity remains at its base-period level. This comparison separates changes in material intensity from changes in economic output. Using period aggregates rather than individual benchmark years reduces sensitivity to year-specific fluctuations and provides a common basis for comparing countries.
+
+Let $E_{c,t}$ denote the material footprint of country $c$ in year $t$, and $Y_{c,t}$ its GDP. The reference material intensity, $I_{0,c}$, is defined as the geometric mean of annual material intensities over the base period $B=\{2010,2011,2012\}$:
+\begin{equation}
+I_{0,c}
+=
+\exp\left(
+\frac{1}{|B|}
+\sum_{t\in B}
+\ln\frac{E_{c,t}}{Y_{c,t}}
+\right).
+\label{eq:base_intensity}
+\end{equation}
+For an evaluation period $T$, the decoupling score is then defined as
+\begin{equation}
+D_c
+=
+1-
+\underbrace{
+\frac{\displaystyle\sum_{t\in T}E_{c,t}}
+{\displaystyle I_{0,c}\sum_{t\in T}Y_{c,t}}
+}_{\text{observed-to-counterfactual footprint ratio}}
+=
+\frac{
+\underbrace{I_{0,c}\sum_{t\in T}Y_{c,t}}_{\text{counterfactual footprint}}
+-
+\underbrace{\sum_{t\in T}E_{c,t}}_{\text{observed footprint}}
+}{
+\underbrace{I_{0,c}\sum_{t\in T}Y_{c,t}}_{\text{counterfactual footprint}}
+}.
+\label{eq:decoupling_score}
+\end{equation}
+
+The numerator of the final expression is the \emph{avoided footprint}: the difference between the footprint implied by unchanged base-period intensity and the footprint actually observed. The denominator is the \emph{counterfactual footprint}, that is, the footprint that would have occurred if the evaluation-period GDP had been produced at the reference material intensity. The score therefore expresses the avoided footprint as a share of this counterfactual.
+
+Equivalently, the score compares reference intensity with evaluation-period material intensity, defined as
+\begin{equation}
+I_{T,c}
+=
+\frac{\sum_{t\in T}E_{c,t}}
+     {\sum_{t\in T}Y_{c,t}},
+\qquad
+D_c=1-\frac{I_{T,c}}{I_{0,c}}.
+\label{eq:evaluation_intensity}
+\end{equation}
+
+The two periods use different aggregation conventions. The geometric mean gives equal weight to proportional changes across reference years, whereas the evaluation-period ratio preserves the footprint-to-GDP accounting identity and weights annual intensities by GDP. This asymmetry is part of the estimator evaluated in simulation, not a claim that alternative aggregation conventions are invalid.
+
+The evaluation intensity is a GDP-weighted mean of annual material intensities. A positive score indicates that material intensity has fallen relative to the base period, a score of zero indicates no change, and a negative score indicates an increase. For example, $D_c=0.20$ means that the observed footprint is 20\% below the footprint implied by unchanged base-period intensity. The counterfactual is an accounting reference rather than a causal estimate: the measured difference reflects all factors affecting material intensity, including but not limited to policy interventions.
+
+We distinguish between relative and absolute decoupling. A country exhibits \emph{relative decoupling} if $D_c>0$, irrespective of whether its total material footprint has increased or decreased. It exhibits \emph{absolute decoupling} if, in addition, its mean annual footprint during the evaluation period is below its mean annual footprint during the base period:
+\begin{equation}
+D_c>0
+\quad\text{and}\quad
+\frac{1}{|T|}\sum_{t\in T}E_{c,t}
+<
+\frac{1}{|B|}\sum_{t\in B}E_{c,t}.
+\label{eq:absolute_decoupling}
+\end{equation}
+Absolute decoupling is reported both as a point-estimate classification and as a classification supported by 90\% evidence. For the latter, uncertainty about the change in the mean footprint comes from the same calibrated draws as for $D$ (Section~\ref{sec:unc}). With the base intensity $I_{0,c}$ held at its point value, the relative change in the mean footprint is
+\begin{equation}
+\Delta_c=(1-D_c)\,I_{0,c}\,\frac{\bar Y_{c,T}}{\bar E_{c,B}}-1,
+\label{eq:delta}
+\end{equation}
+where bars denote means over the evaluation period $T$ and the base period $B$. We compute $\Delta_c$ for every calibrated draw of $D_c$. A country has absolute decoupling with 90\% evidence if $D_c>0$ and the upper limit of the 90\% interval of $\Delta_c$ (its 95th percentile) is below zero, so both criteria must hold and the point-estimate classification is necessary but not sufficient. The criterion is conditional on the calibrated bootstrap and does not include uncertainty about the base-period footprint itself.
+
+Finally, we decompose the avoided footprint by material group. The reference intensity is allocated according to each group's share of the base-period footprint, ensuring that the group-level contributions sum exactly to the aggregate avoided footprint. The allocation procedure is described in Appendix~\ref{app:alloc}.
+
+
+
+
+
+\subsection{Uncertainty and cross-country resolution}
+\label{sec:unc}
+
+The period-level score reduces sensitivity to individual observations, but annual fluctuations in material intensity can still affect estimates when the available time series are short. We therefore quantify the uncertainty associated with these fluctuations and assess the extent to which estimated differences between countries can be resolved.
+
+\emph{Uncertainty of individual country scores.}
+Uncertainty intervals are constructed using a residual moving-block bootstrap around a quadratic trend in log material intensity. Three-year blocks preserve short-range temporal dependence, while GDP is held fixed. For the empirical analysis, we generate 1,000 bootstrap draws per country and recompute the decoupling score for each draw.
+
+In simulation, the resulting nominal 90\% intervals were too narrow. We therefore calibrate the bootstrap distribution by expanding the deviations of the bootstrap estimates from the point estimate:
+\begin{equation}
+D^{\ast,\mathrm{cal}}_{c,b}
+=
+\widehat{D}_c
++
+k\left(D^\ast_{c,b}-\widehat{D}_c\right),
+\label{eq:calibration}
+\end{equation}
+where $\widehat{D}_c$ is the estimated score, $D^\ast_{c,b}$ is its bootstrap estimate in draw $b$, and $k=1.6$ is the calibration factor. The calibrated 90\% interval is defined by the 5th and 95th percentiles of the adjusted draws.
+
+The calibration factor was selected on one simulated panel and evaluated on independent panels. Because the decision to calibrate was made after inspecting the data, it constitutes a post hoc adjustment (Section~\ref{sec:status}). The intervals describe uncertainty arising from temporal fluctuations in the reported material-footprint and GDP series, conditional on the fitted trend and the reported data. Countries are treated as independent, and GDP is held fixed. Consequently, the intervals do not capture uncertainty associated with trade and input--output models underlying the footprint estimates, subsequent data revisions, GDP measurement, or the choice of base period. We use 90\% intervals as the primary level for exploratory comparisons; Appendix~\ref{app:targets} reports the corresponding results at 95\%.
+
+\emph{Cross-country resolution.}
+An uncertainty interval for an individual country does not establish whether two countries can be reliably distinguished. To assess this, we define cross-country resolution, $\delta_p$, as the smallest true difference in decoupling scores for which the estimated ordering of two countries is correct with probability at least $p$:
+\begin{equation}
+\delta_p
+=
+\inf\left\{
+\delta>0:
+\Pr(\widehat{D}_i>\widehat{D}_j
+\mid D_i-D_j=\delta)\geq p
+\right\}.
+\label{eq:resolution}
+\end{equation}
+
+Resolution is a property of the procedure under a specified data-generating process, not a universal property of the score. It depends on the observation window, the magnitude and temporal dependence of annual variability and the population of country pairs. The probability above is evaluated over simulated pairs; it does not imply that every individual pair separated by the reported threshold is ordered correctly with probability $p$.
+
+Resolution is estimated from simulated country pairs. We report thresholds for $p=0.975$ and $p=0.90$. A smaller $\delta_p$ indicates that finer differences between countries can be reliably distinguished, whereas a larger value implies that only more pronounced differences support a reliable ordering.
+
+\emph{Reporting tiers.}
+Where cross-country resolution is coarse relative to the spread of estimated scores, a complete ranking may convey more precision than the data support. We therefore supplement individual scores with a three-tier classification based on their position relative to the cross-country median. A country is assigned to the high (low) tier if its score lies above (below) the median in at least 90\% of the calibrated draws. Countries satisfying neither criterion are assigned to an uncertain tier. The tiers indicate the strength of evidence for a country's position relative to the median rather than a precise rank. Their classification error rates are evaluated in simulation. The tier criterion concerns position relative to the median, not the ordering of a particular pair, and is evaluated separately from pairwise resolution.
+
+
+
+
+
+
+
+\subsection{Simulation design and evaluation}
+\label{sec:sim}
+
+The true score in these simulations is calculated from the noise-free material-footprint and GDP trajectories using the same geometric-mean base and period-aggregate evaluation definition as in the empirical analysis. Thus, recovery refers to the latent period-level quantity rather than to a realised noisy series. Appendix~\ref{app:sim} gives its exact definition.
+
+The simulations address four questions: comparative estimator accuracy, recovery of the period-based score, interval coverage and cross-country resolution, and tier-classification errors. Performance is assessed conditional on the specified simulation family. In particular, lower accuracy against the period-level reference quantity does not establish that indicators designed to characterise short-run elasticities or trajectory shape are inferior for those different objectives.
+
+
+The statistical properties of the decoupling score cannot be evaluated directly from the observed data because the underlying degree of decoupling is unknown. We therefore use simulated country panels to assess how accurately the proposed estimator and alternative formulations recover known differences in material-intensity decline. The simulations also evaluate the performance of the calibrated 90\% intervals and the reliability of cross-country comparisons introduced in Section~\ref{sec:unc}.
+
+The simulated panels reproduce key features of the empirical setting, including heterogeneous GDP growth, differences in underlying material-intensity trajectories, economic shocks and autocorrelated fluctuations. The magnitude of the noise is calibrated to the observed dispersion of log material intensity around its fitted trend in the empirical data (median 0.034). Because the underlying trajectories are specified in advance, the true decoupling score is known for each simulated country.
+
+We evaluate the estimators along four dimensions: (i) accuracy in recovering the true country ranking, (ii) estimation error in individual scores, (iii) empirical coverage of the calibrated 90\% intervals, and (iv) cross-country resolution, measured by the ability to order countries correctly at different levels of true separation. This design allows us to distinguish between estimators that recover the overall ranking well and those that additionally provide reliable country-level estimates and uncertainty statements.
+
+To separate methodological selection from performance assessment, estimator selection, calibration of the interval-expansion factor $k$, and final validation are conducted on separate simulation samples. The initial estimator comparison builds on an earlier greenhouse-gas simulation design, whereas the final validation is tailored to the material-footprint application, incorporating the shorter base period and the observed variability of material intensity.
+
+The simulations evaluate the statistical behaviour of the measurement procedure under the specified data-generating conditions. They do not validate the underlying Eurostat footprint accounts or capture uncertainty originating in the trade and input--output models used to construct those accounts. The simulation equations, parameter values and nine evaluation conditions are documented in Appendix~\ref{app:sim}.
+
+
+
+\subsection{Benchmarking against material-footprint targets}
+\label{sec:bench}
+
+The decoupling score measures the direction and magnitude of changes in material intensity, but does not establish whether those changes are sufficient to achieve a specified reduction in material use. We therefore translate illustrative footprint targets into the annual intensity declines required to meet them and compare these with the annual decline implied by the observed decoupling score. Expressing both rates in the same unit separates the occurrence of decoupling from its adequacy.
+
+\emph{Required and achieved rates of intensity decline.}
+Let $f_0$ denote the mean annual material footprint in 2022--2024, used as the starting level for the target comparison, and let $f_H$ denote the target footprint in year $H$. The number of years available to reach the target is $n=H-2023$, where 2023 is the midpoint of the starting period. Let $g$ denote the assumed annual GDP growth rate, expressed per capita for per-capita footprint targets, with population held constant in those scenarios. The annual rate of material-intensity decline required to reach the target is
+\begin{equation}
+r_{\mathrm{req}}
+=
+1-
+\underbrace{
+\frac{(f_H/f_0)^{1/n}}{1+g}
+}_{\text{required annual intensity retention factor}}.
+\label{eq:required_rate}
+\end{equation}
+The numerator of the fraction represents the annual factor by which the footprint must change to reach the target, while the denominator accounts for assumed economic growth. The resulting rate therefore indicates the annual reduction in material intensity needed to achieve the target under the specified growth scenario.
+
+The annual intensity decline achieved during 2013--2019 is obtained by annualising the decoupling score:
+\begin{equation}
+r_{\mathrm{ach}}
+=
+1-
+\underbrace{
+(1-D_c)^{1/\Delta t}
+}_{\text{observed annual intensity retention factor}},
+\qquad \Delta t=5.
+\label{eq:achieved_rate}
+\end{equation}
+Here, $\Delta t$ approximates the distance between the centres of the base and evaluation periods. The corresponding country-specific distances range from 5.04 to 5.35 years (median 5.10). Using these distances instead of the common five-year approximation changes only one of the 186 country--target classifications.
+
+The required and achieved rates are thus expressed using the same discrete annual-rate convention. A positive value indicates an annual decline in material intensity, whereas a negative value indicates an increase.
+
+The comparison uses a historical rate and a recent starting footprint. It does not estimate the probability of future target attainment. For illustration, 2\% annual GDP growth combined with a 1\% annual intensity decline implies a footprint increase of $(1.02)(0.99)-1=0.0098$, or approximately 1\% per year. Relative decoupling is therefore compatible with rising absolute material use.
+
+
+\emph{Assessment of target compatibility.}
+We assess whether the observed rate, if sustained, would be sufficient to meet each target under the assumed growth scenario. Uncertainty intervals for $r_{\mathrm{ach}}$ are obtained by applying equation~\eqref{eq:achieved_rate} to the calibrated bootstrap draws of $D_c$.
+
+Each country--target comparison is assigned to one of four categories:
+\begin{itemize}
+    \item \emph{Already below}: the starting footprint is at or below the target ($f_0\leq f_H$).
+    \item \emph{Compatible}: the starting footprint exceeds the target, and the lower bound of the achieved-rate interval is at least the required rate.
+    \item \emph{Not compatible}: the upper bound of the achieved-rate interval is below the required rate.
+    \item \emph{Indeterminate}: the achieved-rate interval includes the required rate, so neither of the preceding classifications is supported.
+\end{itemize}
+
+For comparisons with a positive required rate, we additionally report the ratio $r_{\mathrm{ach}}/r_{\mathrm{req}}$ as a descriptive measure of the achieved pace relative to the required pace. The ratio is not calculated when $r_{\mathrm{req}}\leq 0$ (4 of 186 country--target pairs), because it would not provide a meaningful measure of progress towards a required decline.
+
+The uncertainty intervals apply to the achieved rate only. Target levels, assumed GDP growth and population are held fixed. The resulting classifications are therefore conditional on these assumptions and on the continuation of the observed intensity decline; they are not forecasts of future footprint levels or assessments of policy compliance.
+
+\emph{Illustrative footprint benchmarks.}
+We use six quantitative footprint targets identified in the EEA overview of resource-use targets \cite{eea}, none of which is binding. These comprise a 30\% per-capita reduction by 2030 relative to 2012 (Flanders), a 15\% reduction by 2035 relative to 2016 (the Netherlands), no increase above the 2015 level by 2035 (Finland), and footprint levels of 11, 8 and 7 tonnes per capita for Japan (2030), Germany (2045, using the upper end of the 6--8 tonne range) and Austria (2050), respectively.
+
+The targets originate from different national or regional contexts but are applied to all 31 countries as common illustrative benchmarks. This permits comparison of the magnitude of the adjustment associated with different levels of ambition without implying that the original targets apply to all countries. In particular, the Dutch target concerns domestic material input excluding combusted fossil and biotic energy carriers, so the material footprint used here is only a proxy for the original indicator. The EU's 8th Environment Action Programme contains no quantitative footprint target, and circular-material-use targets concern circularity rather than the level of material use; neither is therefore included. Appendix~\ref{app:targets} documents the original wording, indicators, reference years, status and sources of the selected benchmarks.
+
+\subsection{Analysis status and pre-specification}\label{sec:status}
+We distinguish analytical choices specified before the corresponding results were inspected from those introduced during the analysis. 
+Criteria were recorded in the project log before each run and were not subsequently changed, but were not deposited in an independent registry. 
+We therefore describe them as pre-specified within the project. %, rather than as independently registered confirmatory hypotheses.
+
+The primary simulation evaluation, main empirical window and specified robustness checks follow the corresponding criteria. The interval calibration, extended-window and rate scenarios, and holdout variants were decided after inspection of the data or earlier results and are exploratory. Appendix~\ref{app:score} reports the criteria and outcomes, including failures. %Exploratory analyses examine sensitivity and limitations rather than independently confirming the primary results.
+
+\section{Results}\label{sec:results}
+
+The results distinguish three levels of evidence. The period-based procedure recovers broad simulated differences but has limited resolution for close comparisons. Material-footprint intensity declines in most countries, whereas absolute reductions are less widespread and less frequently supported by the 90\% evidence criterion. Finally, historical intensity declines are often insufficient under the more demanding benchmark scenarios, with classifications sensitive to assumed growth. We follow this sequence below and then examine the persistence assumption underlying extrapolation.
+
+
+We first evaluate the statistical performance of the proposed score, establishing how accurately it recovers differences in decoupling and how much confidence can be placed in comparisons between countries. We then apply it to the 31 OECD economies and examine the sensitivity of the results to the evaluation window and GDP source. With these measurement limitations established, we compare observed intensity declines with the rates required by illustrative footprint benchmarks. Finally, we examine whether decoupling performance persists across periods and whether it is associated with conventional circularity indicators.
+
+
+
+
+\subsection{Statistical performance and the limits of resolution}
+\label{sec:res.perf}
+
+Ranking accuracy and pairwise resolution answer different questions. A procedure can recover the overall ordering of a heterogeneous panel while remaining unreliable for countries whose underlying scores are close. We therefore interpret the global rank correlation alongside, rather than in place of, the resolution and tier results.
+
+
+Table~\ref{tab:sim} summarises the performance of the score against the criteria specified for the final simulation. Under the reference design, the calibrated 90\% intervals covered the true score in 0.88 of cases, compared with 0.72 for the uncalibrated bootstrap intervals (0.89 and 0.72 in the base-case run of the nine conditions in Appendix~\ref{app:sim}). The false-positive rate in placebo series with no decoupling was 0.04, and the estimated scores correlated strongly with the true scores (Spearman $\rho=0.84$). These results indicate that the proposed procedure recovers broad differences in decoupling while providing reasonably calibrated uncertainty intervals under the reference conditions.
+
+The choice of period aggregation also matters for ranking accuracy. Across all nine simulated conditions, aggregating over periods recovered the true country ranking more accurately than using a last-year base, with Spearman correlations higher by 0.15--0.23. Longer evaluation windows improved performance further: the root-mean-square error declined from 0.043 for a four-year window to 0.037 and 0.033 for seven- and ten-year windows, respectively, while the ranking correlation increased from 0.70 to 0.83 and 0.90. Thus, period aggregation reduces the influence of annual fluctuations, although the available empirical time series do not permit the use of the longer windows that perform best in simulation.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Criterion & Result & Target\\
+\midrule
+Interval coverage after calibration & 0.88 & 0.85--0.95\\
+False positives on placebo series (no decoupling) & 0.04 & $\le 0.10$\\
+Ranking accuracy, Spearman with truth & 0.84 & $\ge 0.80$\\
+Resolution $\delta_{0.975}$ / $\delta_{0.90}$ & 0.10 / 0.06 & report\\
+Wrong high/low tier, 31-country panels & 0.035 (45\% uncertain) & $\le 0.10$\\
+\bottomrule
+\end{tabular}
+\caption{Simulation results for the final design (7-year window). The standard error of a coverage figure from 250 countries is about 0.02. Details and sample sizes: Appendix~\ref{app:sim}.}
+\label{tab:sim}
+\end{table}
+
+Good overall ranking accuracy does not, however, imply that neighbouring countries can be reliably distinguished. In the simulation design, the estimated resolution is approximately 0.10 in $D$ for a correct ordering probability of 0.975, and 0.06 for a probability of 0.90; these values depend on the assumed noise and observation window. Both thresholds are substantial relative to the observed cross-country standard deviation of 0.07--0.08. The score can therefore distinguish broad differences in performance, but provides limited support for fine-grained rankings of countries with similar scores (Appendix Figure~\ref{fig:res}). The tier classification reflects this limitation: in simulated panels of 31 countries, the wrong-tier rate was 0.035, while 45\% of countries remained uncertain. The relatively low classification error is thus achieved partly by avoiding classifications where the evidence is insufficient.
+
+Two qualifications are important when interpreting these results. First, interval coverage depends on the temporal dependence structure of the noise. Coverage after calibration ranges from 0.87 to 0.92 in seven of the nine conditions, but rises to 0.98 under independent noise and falls to 0.68 when noise autocorrelation is 0.8. The lag-1 autocorrelation of the observed residuals ($-0.12$) matches that of the simulated reference setting, supporting the relevance of the reference setting for the observed series under this assumption, but not establishing that the full temporal dependence structure is reproduced. Second, interval coverage and resolution are evaluated within the simulated data-generating framework used to calibrate $k$. They therefore describe the statistical performance of the estimator under specified assumptions, not the accuracy of the underlying Eurostat footprint estimates. These limitations notwithstanding, the simulation results support the use of the score for identifying broad differences between countries, provided that its resolution is respected in the empirical comparisons that follow.
+
+
+
+
+
+
+\subsection{Material-footprint decoupling across OECD economies}
+\label{sec:res.countries}
+
+The simulation results indicate that the score can identify broad differences in decoupling performance, but does not support precise rankings of countries with similar values. Against this background, the empirical results show widespread relative decoupling but substantially less evidence of absolute decoupling.
+
+Using World Bank GDP, material intensity declined in 30 of the 31 countries between the base period and 2013--2019. The median decoupling score was 0.09, and the calibrated 90\% interval excluded zero for 24 countries. Hungary was the only country with a negative score ($D=-0.14$), indicating an increase in material intensity relative to the base period.
+
+The distinction between relative and absolute decoupling is substantial. By point estimate, 15 countries had a lower mean annual material footprint in 2013--2019 than in 2010--2012. However, only seven showed this reduction with 90\% evidence. In the remaining countries with positive scores, declining material intensity was accompanied by a stable or increasing total footprint. Hungary provides the clearest contrasting case: its mean footprint was 30\% above the base-period mean, while GDP was 15\% higher.
+
+The tier classification provides a more defensible summary of cross-country differences than a complete ranking. Seven countries (Turkey, Poland, Italy, Spain, Portugal, Slovenia and Czechia) belong to the high tier, ten to the low tier and fourteen remain uncertain. Although the five highest point estimates range from 0.18 to 0.24, their relative ordering cannot be established at the resolution supported by the data.
+
+The composition of the avoided footprint and the accounting boundary provide two further perspectives on these results. Fossil energy materials and non-metallic minerals together account for approximately two thirds of the avoided footprint (Appendix~\ref{app:alloc}). The accounting basis also matters: a score based on domestic extraction agrees only moderately with the footprint-based score (Spearman $\rho=0.56$). This difference reinforces the importance of including materials embodied in trade when comparing economies with different production and consumption structures.
+
+
+
+
+
+
+\subsection{Sensitivity to the evaluation window and the GDP denominator}
+\label{sec:res.sens}
+
+The objective of this sensitivity analysis is to distinguish stability of the aggregate conclusion from stability of individual estimates. Broad evidence of relative decoupling can remain intact even when the magnitude or sign of a particular country's score depends on the window or GDP source.
+
+
+The country-level results depend on the period over which decoupling is measured and on the GDP series used to calculate material intensity. We therefore assess whether the broad conclusions and country comparisons remain stable under alternative evaluation windows and GDP sources.
+
+The ranking is relatively insensitive to the evaluation window, provided that the main period remains included. With World Bank GDP, Kendall's $\tau$ between the main ranking and those obtained by adding 2022, adding 2022--2024, or shortening the period to 2013--2018 is 0.884, 0.798 and 0.923, respectively. The latter two comparisons are consistent with substantial rank stability, although the 2022--2024 extension falls just below the pre-specified criterion of 0.80. By contrast, the 2022--2024 period alone produces a substantially different ranking ($\tau=0.42$) and is therefore not used as a standalone evaluation window.
+
+The choice of GDP source has a more pronounced effect, concentrated almost entirely in Ireland. Across all 31 countries, the World Bank and OWID-based rankings have a Kendall correlation of 0.87, below the pre-specified criterion of 0.90. Ireland's mean footprint in 2013--2019 was 29\% above its base-period mean, while GDP was 17\% higher in the OWID series and 42\% higher in the World Bank series. Consequently, its decoupling score changes from $-0.11$ with OWID GDP to $+0.09$ with World Bank GDP. The sign of Ireland's result is therefore sensitive to the GDP source, consistent with the possibility that multinational activity weakens the correspondence between measured GDP and domestic consumption-based material use. In a post hoc check that leaves out Ireland and Hungary (the other country without decoupling under OWID GDP), the Kendall correlation rises to 0.91 and the largest difference in $D$ between the two sources among the remaining 29 countries is 0.023, within the 0.03 allowed.%; the window criterion is then also met with World Bank GDP (0.84).
+ Excluding countries after seeing the results is a sensitivity analysis and does not change the main design.
+
+We retain Ireland to preserve sample coverage, but do not assign it a rank and report its result under both GDP sources. World Bank GDP remains the primary denominator because it provides a consistent PPP series across all OECD members. This is a practical choice rather than a conclusion that it is necessarily the more appropriate measure for every country; the suitability of the two GDP constructions for individual economies has not been independently established.
+
+Overall, the sensitivity analysis does not alter the central finding of widespread relative decoupling but limited absolute decoupling. It does, however, identify a source of uncertainty relevant to the next analysis: comparisons with required target rates depend not only on the estimated intensity improvement but also on the data and assumptions used to construct that improvement.
+
+
+
+
+\subsection{The gap between observed and required decoupling}
+\label{sec:res.adeq}
+
+The benchmark comparison asks whether the historical rate would be sufficient if sustained from the recent footprint level. It does not assess policy compliance or estimate future attainment. The already-below category describes the starting level and should not be interpreted as evidence of a particularly strong historical decline. The six targets differ in origin, scope and indicator definition, so the comparison is methodological: it shows how achieved and required rates can be put on one scale, not how any country performs against its own policy.
+
+
+The widespread decline in material intensity does not necessarily imply that material use is falling fast enough to meet a specified target. We therefore compare the annual intensity decline achieved during 2013--2019 with the decline required to reach six illustrative footprint benchmarks, using an assumed annual GDP growth rate of 1\%. Table~\ref{tab:adeq} reports the resulting classifications, and Figure~\ref{fig:adeq} illustrates the relationship between achieved and required rates for three of the benchmarks.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Benchmark (applied to all countries) & Already below & Compatible & Indeterminate & Not compatible\\
+\midrule
+Flanders-type, $-30\%$ per capita by 2030 & 0 & 0 & 6 & 25\\
+Netherlands-type, $-15\%$ by 2035 & 0 & 3 & 19 & 9\\
+Finland-type, no rise above 2015 by 2035 & 15 & 6 & 6 & 4\\
+Japan-type, 11 t per capita by 2030 & 2 & 3 & 2 & 24\\
+Germany-type, 8 t per capita by 2045 & 0 & 2 & 5 & 24\\
+Austria-type, 7 t per capita by 2050 & 0 & 2 & 5 & 24\\
+\bottomrule
+\end{tabular}
+\caption{Number of the 31 countries in each class at $g=1\%$ a year if the 2013--19 intensity decline continued (median 1.9\% a year). The composition of each class differs between benchmarks.}
+\label{tab:adeq}
+\end{table}
+
+The results vary substantially with the ambition and time horizon of the benchmark. The Flanders-type benchmark is the most demanding: no country has a lower bound of the calibrated 90\% interval of its achieved rate that reaches the required decline, 25 are not compatible even at the upper bound, and six remain indeterminate. The three absolute level benchmarks for Japan, Germany and Austria show a similarly demanding pattern, with 24 countries classified as not compatible under each. By contrast, the Netherlands-type benchmark produces three compatible countries, nine not compatible and nineteen indeterminate. The Finland-type benchmark is less demanding still: 15 countries are already below the target level, and six more have an achieved rate compatible with reaching it.
+
+The gap between achieved and required rates also illustrates the scale of the adjustment involved. For the Flanders-type and absolute level benchmarks, the median country achieves only 26--46\% of the required annual intensity decline. For the Netherlands-type benchmark, the corresponding figure is 86\%. Thus, the conclusion about adequacy depends strongly on the level of ambition and the time available: the historical rate may be compatible with a relatively modest benchmark while remaining far below what more ambitious targets require.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_r12_adequacy.png}
+\caption{Required against achieved annual intensity decline at $g=1\%$ for three benchmarks (point estimates; classes use the calibrated 90\% interval of the achieved rate); countries above the dashed line were faster than required in 2013--19.}
+\label{fig:adeq}
+\end{figure}
+
+These classifications are also sensitive to the assumed GDP growth rate. The ordering of countries by the difference between achieved and required rates remains almost unchanged across growth assumptions (Kendall $\tau\geq0.996$ between 1\% and 2\%). However, the number of countries in each compatibility category changes considerably. For the Netherlands-type benchmark, the numbers classified as not compatible, compatible and indeterminate are 4, 13 and 14 at zero growth; 9, 3 and 19 at 1\% growth; and 19, 1 and 11 at 2\% growth. A stable ordering therefore does not imply stable conclusions about target adequacy. The assumed growth rate needs to be reported alongside the classifications.
+
+Other sensitivity checks provide some reassurance about the main result. Using the extended evaluation window (2013--2019 plus 2022--2024) leaves the median achieved rate at 1.9\% per year; the number of countries at or above the required rate changes by at most three for any benchmark, for instance from 11 to 14 for the Netherlands-type benchmark (Appendix Table~\ref{tab:rates}). However, changing the estimated achieved rate by $\pm25\%$ moves the number of countries at or above the Netherlands-type required rate from 11 to 7 or 17 (Appendix Table~\ref{tab:rates}). Absolute level benchmarks are additionally sensitive to the footprint data source (Appendix~\ref{app:targets}), making the relative-reduction benchmarks the more robust basis for comparison.
+
+These results should be interpreted as conditional scenarios rather than forecasts or assessments of compliance. The benchmarks are illustrative, originate in different national or regional contexts, and are applied here to all 31 countries for comparison. More importantly, the analysis assumes that the intensity decline observed during 2013--2019 could be sustained from the 2022--2024 footprint level. The following subsection examines whether the historical record provides empirical support for this assumption.
+
+
+
+
+
+
+
+
+
+\subsection{Persistence of decoupling performance across periods}
+\label{sec:res.hold}
+
+The benchmark scenarios do not require persistence to be an empirical finding, but their relevance depends on the plausibility of continuation. Here we examine persistence of relative cross-country performance, not the predictability of each country's own absolute intensity trajectory. Short windows and changing reference levels can affect this association.
+
+
+The benchmark comparison assumes that the intensity decline observed during 2013--2019 provides a useful indication of subsequent performance. We test this assumption by examining whether countries with stronger decoupling in an earlier period also achieved stronger decoupling in a later, non-overlapping period.
+
+Specifically, we compare the decoupling score for 2013--2016 relative to 2010--2012 with the score for 2022--2024 relative to 2017--2019. Across the 31 countries, the Spearman correlation between the two scores is $-0.26$ (90\% interval $-0.56$ to $0.07$). A permutation test provides no evidence of a positive relationship ($p=0.91$). Because the later evaluation period contains only three years, its score may be more sensitive to annual fluctuations than the four-year earlier-period score. We therefore repeat the comparison using three-year evaluation periods in both cases. The resulting correlations remain negative: $-0.15$ ($-0.44$ to $0.19$) with the 2016--2018 base and $-0.24$ ($-0.52$ to $0.07$) with the 2017--2019 base (Figure~\ref{fig:hold}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig_r7_holdout.png}
+\caption{Early decoupling (2013--16 relative to 2010--12) against later decoupling (2022--24 relative to 2017--19), using World Bank GDP. Spearman rank correlation and 90\% bootstrap interval are reported in the figure title; $n=31$.}
+\label{fig:hold}
+\end{figure}
+
+The estimates provide no evidence that countries with stronger earlier decoupling maintained their relative advantage in the later period. However, the intervals are wide and the observation windows short, so they do not establish that decoupling performance reverses or that earlier improvements are systematically lost. Regression to the mean, convergence in intensity levels and the continuing effects of the 2020--2021 disruption on subsequent observations could each contribute, but the design cannot distinguish between these explanations.
+
+The absence of a detectable positive relationship weakens the case for treating historical country-level rates as reliable indicators of future performance. The benchmark results should therefore be read as conditional comparisons of past rates with future requirements, not as predictions that countries will continue at their observed pace.
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Decoupling and circularity indicators}
+\label{sec:circ}
+
+The decoupling score measures changes in material intensity, whereas conventional circularity indicators describe different aspects of material use and recovery. Whether improvements in circularity are accompanied by stronger decoupling is therefore an empirical question that cannot be inferred from either measure alone. We examine this relationship using the circularity indicators available for the countries in our sample.
+
+For the two available indicators -- circular material use and municipal waste recycling\footnote{Resource productivity is excluded as independent evidence because its association with $D$ is partly mechanical: both indicators are constructed from GDP and material flows. It is therefore not shown in Figure~\ref{fig:circwb}; the association is reported in Appendix Figure~\ref{fig:circ}.}, 
+we find no detectable association with decoupling (Figure~\ref{fig:circwb}). The correlation between $D$ and the change in the circular material use rate is $-0.05$ (90\% interval $-0.43$ to $0.35$, 22 countries). 
+For municipal waste recycling, the corresponding correlation is $0.22$ ($-0.11$ to $0.55$) for the change in the recycling rate and $-0.18$ ($-0.52$ to $0.19$) for its level. Using OWID instead of World Bank GDP produces similar estimates (0.02, 0.28 and $-0.18$, respectively; Appendix Figure~\ref{fig:circ}).
+
+With only 22--24 countries, the intervals remain wide enough to include moderate positive and negative correlations, for instance up to 0.55 for the change in the recycling rate. Thus, the estimates do not establish an absence of association and the analysis therefore provides no clear evidence that countries with stronger improvements in material intensity also experienced stronger improvements in these circularity indicators, but it cannot exclude a moderate relationship.
+
+These findings do not establish that circularity and decoupling are unrelated. They support treating them as complementary but distinct monitoring dimensions, rather than using one as a substitute for the other.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_r16_decoupling_vs_two_indicators_worldbank.png}
+\caption{Footprint decoupling $D$ (2013--19, World Bank GDP) against the change in the circular material use rate (left) and the change in the recycling rate of municipal waste (right). Spearman correlations and 90\% bootstrap intervals are reported in each panel title.}
+\label{fig:circwb}
+\end{figure}
+
+
+
+
+
+
+
+\section{Discussion}\label{sec:disc}
+The analysis shows why material-footprint decoupling should not be treated as a single yes-or-no outcome. A positive score establishes a decline in material intensity relative to a reference period. It does not establish an absolute reduction in material use, a reliably distinguishable country ranking or an adequate pace towards a material-use objective.
+
+Relative decoupling was widespread, whereas absolute reductions were less common. The simulations support identification of broad cross-country differences but not precise comparisons of similar scores. Historical rates were frequently insufficient under demanding benchmark scenarios, and classifications depended on assumed growth. These findings delimit what can be inferred from short historical series and modelled consumption-based footprint data.
+
+\subsection{What can be inferred from observed decoupling?}
+
+The distinction between relative and absolute decoupling is well established \cite{vaden,haberl,hickel}, and our results illustrate its empirical importance. Reductions in material-footprint intensity were widespread, whereas reductions in the footprint itself were less common and less often distinguishable from zero. In the framework of Vad\'en et al.\ \cite{vaden}, our analysis concerns national, economy-wide and short-term decoupling over a seven-year evaluation period. It therefore cannot establish whether decoupling is sufficiently rapid or whether it occurs at the global level. A declining footprint relative to GDP does not, by itself, show that material use is falling, that the rate of decline is sufficient, or that the change will persist. Nor does it establish that reductions in one part of the material footprint are not accompanied by increases elsewhere.
+
+The adequacy of observed reductions also depends on the assumed growth path. Haberl et al.\ find that absolute decoupling occurs predominantly under conditions of low GDP growth \cite{haberl}, while Hickel and Kallis emphasise the sensitivity of decoupling assessments to baseline growth assumptions \cite{hickel}. The sensitivity of our benchmark classifications to GDP growth is consistent with this point. Although we find no detectable association between the decoupling score $D$ and GDP growth across countries, 
+growth remains central to judging whether a given reduction in material intensity is sufficient to lower the footprint. 
+We therefore recommend reporting GDP growth alongside $D$.%, rather than interpreting the score in isolation.
+
+Across the sample, the median annual reduction in material-footprint intensity was approximately 1.9\% between the midpoints of the base and evaluation periods, with country estimates ranging from a 2.6\% annual increase to a 5.4\% annual reduction. Our use of a consumption-based material footprint follows the accounting perspective of Wiedmann et al.\ \cite{wiedmann}, which remains less common in the decoupling literature than territorial measures \cite{wiedenhofer}. This distinction matters because territorial indicators reflect the location of production, whereas a consumption-based footprint attributes upstream material use to final demand. The two perspectives can therefore give different accounts of national progress, particularly for economies that rely heavily on imported goods and materials.
+
+\subsection{Implications for monitoring}
+A decoupling monitoring framework should report four distinct quantities: the direction of material-intensity change, the change in absolute material use, the uncertainty and resolution of cross-country comparisons, and the rate of change relative to an explicit material-use objective.
+
+First, the resolution of approximately 0.10 in $D$ at a 0.975 correct-ordering probability, estimated under the simulation design, is substantial relative to the empirical spread. Broad differences can be informative even when neighbouring countries cannot be reliably ordered. Tiers with an uncertain category make this limitation visible.
+
+Second, monitoring should distinguish the occurrence of decoupling from its adequacy. A country can exhibit relative decoupling while its absolute footprint increases, and even an absolute reduction may be too slow to reach an objective. Achieved and required annual rates should be reported together with the starting footprint, target definition and growth assumptions.
+
+Third, comparative stability and substantive stability should not be conflated. The benchmark ordering remains nearly unchanged across growth scenarios while compatibility classifications change substantially. A robust ranking does not imply a robust conclusion about adequacy.
+
+Finally, historical performance should be reported as period-specific. The absence of a detectable positive association between earlier and later relative performance provides little support for treating a short historical ranking as durable. Regular updating, longer observation windows and explicit scenario assumptions are preferable to extrapolation from a single period.
+
+\subsection{Decoupling and circularity}
+
+The weak associations observed in our analysis are consistent with decoupling and circularity indicators capturing different aspects of resource use \cite{corvellec2022,zink2017}. However, the circularity analysis covers only 22--24 countries (22 for the circular material use rate), uses a short evaluation window and includes a relatively slow-moving indicator. Its confidence intervals also include moderate positive and negative correlations. The results should therefore be interpreted as weak evidence against a strong cross-country association, rather than as evidence that no relationship exists.
+
+Previous studies report associations between circularity and material-use indicators, but their research designs address different questions. A pooled correlation of levels for EU countries over 2010--2022, based on 270 country-years, finds a weak negative association between the circular material use rate and raw material consumption ($r=-0.29$) \cite{hutt}. A panel regression for EU-23 countries over 2010--2020 finds negative elasticities of the circularity rate with respect to total and carbon ecological footprints, although only the carbon-footprint association is statistically significant \cite{chen}. These studies examine associations between levels or within-country changes over time, and use footprint measures that differ from ours. They are therefore not directly comparable with our cross-country analysis of changes in material-footprint intensity.
+
+The construction of the circular material use rate may also help explain why its relationship with decoupling is not straightforward. The rate depends on both recycled material use and total material use; as the European Environment Agency notes, it increases only if recycling grows or total material use falls \cite{eea_cmur}. Changes in circularity may consequently emerge over a longer period than the evaluation window considered here. We therefore interpret our findings as supporting the separate reporting of circularity and decoupling, while leaving open the possibility of relationships that require longer time series or different empirical designs to identify.
+
+\subsection{Limitations}\label{sec:lim}
+
+Several limitations qualify the results. They concern the measurement of decoupling, the reliability of cross-country comparisons, the interpretation of persistence and the construction of the benchmark scenarios.
+
+First, the material footprint is a modelled indicator, and estimates for the most recent years may be revised. The series also begin only in 2010, limiting the length of the base period and the range of alternative evaluation windows that can be examined. Our calibrated intervals capture time-series sampling variation conditional on the reported data and on the dependence structure assumed in the simulations; they are not generally validated, and coverage falls to 0.68 under strong autocorrelation (Appendix~\ref{app:sim}). They do not capture uncertainty arising from the trade and input--output models, subsequent data revisions, GDP measurement or the choice of base period. The sample is limited to 31 OECD countries; an exploratory check with 13 further countries reported by the same source (Appendix~\ref{app:ext}) leaves the persistence result unchanged, but changes the tier of six countries.
+
+Second, the performance of the calibrated intervals depends on assumptions about temporal dependence in the residuals. In the simulations, coverage is conservative under independent noise but deteriorates under strong autocorrelation. Countries are also treated as independent, although they may share economic shocks and data-production methods. In addition, the simulations use one family of data-generating processes, and tier performance is evaluated only in simulation. The reported resolution and tier error rates should therefore be understood as conditional on the simulation design, rather than as universal properties of the estimator.
+
+Third, conclusions about persistence rely on short comparison windows, and the later window may still be affected by the disruption of 2020--21. Longer and more recent series are needed to determine whether the absence of a positive relationship between early and later performance generalises. GDP may also be an unsuitable denominator for economies with substantial multinational activity. Ireland is the clearest example in our sample, and we did not evaluate a broader set of alternative denominators. Finally, the persistence we test is that of the cross-country ranking of relative decoupling; the benchmark scenarios instead assume that each country's own rate of intensity decline continues, which we have not tested separately.
+
+Fourth, the benchmark analysis is illustrative. The targets differ in origin, scope and indicator definition, and include one proxy measure. They are applied to countries for which they were not necessarily designed. The adequacy assessment holds targets, GDP growth and population assumptions fixed, and propagates uncertainty only for the achieved rate. Its classifications are therefore conditional comparisons, not predictions of whether countries will meet future targets. The circularity analysis is also limited by the availability of indicators, which restricts the sample to EU countries.
+
+Finally, several analytical choices were made after inspecting the data, including the interval calibration, window analysis, extended-window and rate scenarios, and holdout variants. These decisions are documented in the Appendix~\ref{app:score}. The results should accordingly be read as an exploratory assessment whose robustness has been examined across specified alternatives.
+
+\section{Conclusions}\label{sec:concl}
+Material-footprint intensity declined in most of the 31 OECD countries examined. Thirty had positive decoupling scores, and the calibrated 90\% interval excluded zero in 24. Absolute reductions were less widespread: fifteen countries recorded a lower mean footprint, and seven met the 90\% evidence criterion for absolute decoupling.
+
+The simulation analysis shows that period-based estimates recover broad differences more reliably than the alternative formulations examined under the specified conditions. Nevertheless, estimated resolution is too coarse to support precise rankings of countries with similar scores. Broad performance groups, accompanied by uncertainty, are more defensible than a complete league table.
+
+The benchmark analysis answers a different question. A decline in material intensity does not necessarily imply that the historical pace would be sufficient to reach a footprint objective. Under the assumed growth scenario, historical rates were frequently incompatible with the more demanding illustrative benchmarks. Classifications changed substantially with assumed GDP growth despite the stability of the country ordering. Stronger earlier decoupling also did not reliably correspond to stronger later relative performance.
+
+These findings do not establish that countries will fail to reach particular targets. They establish that evidence of historical decoupling is insufficient, on its own, to support such a conclusion. Adequacy depends on the benchmark, the starting footprint level, the economic growth path and the future evolution of material intensity.
+
+A useful assessment should therefore report whether material intensity declined, whether material use itself declined, which cross-country differences can be resolved, and what rate would be required under explicit scenarios. Future work should extend consumption-based footprint series, examine alternative economic denominators and cross-country dependence, and apply the framework to targets designed for the countries concerned.
+
+Decoupling is evidence of a change in the relationship between material use and economic output. Whether it is enough is a separate question requiring an explicit objective and transparent assumptions.
+
+\section*{Declarations}
+
+\paragraph{Declaration of competing interest.} The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\paragraph{Funding.} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\paragraph{Declaration of generative AI and AI-assisted technologies in the writing process.} During the preparation of this work, the authors used Claude (Sonnet 5.5) to verify the analysis code, document the project, and prepare the reproducibility package. Claude and DeepL were also used to check grammar, improve the overall flow of the manuscript, and assist with LaTeX formatting. The authors take full responsibility for the content of the published article.
+
+\paragraph{Data and code availability.} All input data used in this study are publicly available. 
+Eurostat data were retrieved from the following tables (accessible at \url{https://ec.europa.eu/eurostat/databrowser/view/<code>/default/table}, where \texttt{<code>} denotes the corresponding table identifier): raw material consumption (\texttt{env\_ac\_rme}); 
+domestic material consumption and domestic extraction (\texttt{env\_ac\_mfa}); circular material use rate (\texttt{cei\_srm030}); recycling rate of municipal waste (\texttt{cei\_wm011}); and resource productivity (\texttt{cei\_pc030}). 
+GDP data in constant international dollars (PPP) were obtained from the World Bank (indicator \texttt{NY.GDP.MKTP.PP.KD}; \url{https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.KD}). 
+GDP and population data were also obtained from Our World in Data (\texttt{owid-co2-data.csv}; \url{https://github.com/owid/co2-data}).
+The reproducibility package, including the raw data, analysis code, and output tables and figures, is publicly available at \url{https://github.com/ellariel/ce-decoupling-measure}.
+
+\paragraph{Ethical approval and informed consent.}
+This article does not contain any studies with human participants.
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+
+\appendix
+\clearpage
+\section{Design choices and the evidence behind them}\label{app:choices}
+This appendix lists every design choice made in the analysis, the alternatives that were tested against it, the evidence on which it rests, and the stage at which it was fixed. It is intended to make the sequence of decisions in Section~\ref{sec:methods} auditable: the ``Decided'' column states whether a choice preceded the data or followed comparison, and choices marked post hoc are treated as exploratory in the text.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\toprule
+Choice & Adopted & Alternatives tested & Evidence & Decided\\
+\midrule
+Impact basis & Material footprint (raw material consumption) & Domestic material consumption, domestic extraction & $D$ on domestic extraction agrees only moderately (Spearman 0.56); domestic basis flatters importers (Eurostat DMC, 24 countries, World Bank GDP: Netherlands $+0.11$, Ireland $+0.12$); matches Wiedmann et al.\ & Before the run\\
+GDP source & World Bank PPP constant \$ (main), OWID (check) & OWID only & $\tau=0.87$ for 31 countries (target 0.90, failed), almost entirely because of Ireland; World Bank covers 38 countries to 2025 (coverage is not evidence that it is the better series) & After comparison (partly post hoc)\\
+Base intensity & Geometric mean of 2010--12 & Last year; OLS trend end value (5, 7, 9 years); Theil--Sen; local-linear-trend smoother & Greenhouse-gas simulation: 3-year mean best for ranking (0.87 against 0.78 for last year); trend fits and smoother no better for level error (RMSE 0.042--0.048); footprint data start in 2010, so the base cannot be longer & Pre-specified; base length limited by data\\
+Aggregation & Sum of impact over the evaluation years against the counterfactual & Two-point comparison (2012 against 2019) & Simulated ranking accuracy 0.84 against 0.74; 0.83 against 0.74 when truth is defined on noise-free end points & Pre-specified; end-point check and the condition checks added post hoc\\
+Evaluation window & 2013--19 main; 2022--24 as extension; 2020--21 skipped & 2013--22, 2013--18, 2022--24 alone & $\tau$ against main window (World Bank GDP) 0.88 (adding 2022), 0.798 (adding 2022--24), 0.85 (2013--22), 0.92 (2013--18); 2022--24 alone 0.42; simulated RMSE 0.043, 0.037, 0.033 for 4-, 7-, 10-year windows & Pre-specified\\
+Interval & Residual moving-block bootstrap, widened by $k=1.6$ & Raw bootstrap & Raw coverage 0.82 in the earlier design and 0.72 in the final design (target 0.85, failed); 0.88 after calibration on independent simulations; the calibration holds for noise autocorrelation 0.5 but not 0 or 0.8 (Appendix~\ref{app:sim}) & Calibration post hoc\\
+Reporting & Tiers; minimum resolvable difference 0.10 & Point ranks & Real spread of $D$ (sd 0.07--0.08) is below the resolution & Pre-specified\\
+Absolute decoupling & Separate flag ($D>0$ and impact fell) & Single index for both & Casadio Tarabusi and Guarini prove no index with their basic properties separates them & Design\\
+Circularity & Separate axis & Composite & No relation detected for the circular material use rate ($\rho=-0.05$) & Before the run\\
+Ireland & Both GDP sources, no rank & Exclusion & Ireland's $D$ is $-0.11$ or $+0.09$ depending on GDP source & After comparison\\
+Adequacy & Required rate for $g=0,1,2\%$, discrete convention for both rates; $f_0$ = mean 2022--24; targets from the EEA overview as benchmarks & Single growth rate & Ranking stable ($\tau\ge0.996$), class counts not & Pre-specified\\
+\bottomrule
+\end{tabularx}
+\caption{Design choices of this work. ``Decided'' states whether the choice was fixed before the data were seen.}\label{tab:choices}
+\end{table}
+
+\clearpage
+\section{Design choices against existing approaches}\label{app:vs}
+Table~\ref{tab:vs} compares the indicator used here with the approaches reviewed in Section~\ref{sec:rw}, row by row. The comparison is deliberately restricted to properties that can be read off the published definitions and, where marked, from our own computations; it is not a claim about the quality of the individual studies.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}*{8}{>{\centering\arraybackslash}X}@{}}
+\toprule
+ & Trend area \cite{valko} & OECD \cite{oecd} & Tapio \cite{tapio} & Fixed base \cite{dong} & Log indices \cite{ctg} & Output effect \cite{dm} & Elasticity \cite{regueiro} & This work\\
+\midrule
+Averaged reference period & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & whole series & $+$\\
+Averaged evaluation period & whole series & $-$ & $-$ & $-$ & $-$ & $-$ & whole series & $+$\\
+Stable when GDP growth is small & ? & $+$ & $-$ & $-$ & $+$ & $-$ & weak & $+$\\
+Absolute and relative separated & ? & $-$ & $+$ & $+$ & $-$ & ? & $+$ & $+$\\
+Axiomatic justification & $-$ & $-$ & $-$ & $-$ & $+$ & $-$ & $-$ & $-$\\
+Uncertainty for a country & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & regression & $+$\\
+Tested against known truth & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $+$\\
+Resolution stated & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $+$\\
+Linked to required rate for a target & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $+$\\
+Criteria written before each run, failures reported & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $+$\\
+\bottomrule
+\end{tabularx}
+\caption{Comparison with existing approaches, as we read the cited papers. $+$ present, $-$ absent, ? not addressed or not clear to us. ``Stable when GDP growth is small'' for the fixed-base, Tapio and output-effect indices rests on our own computations (Section~\ref{sec:rw} and Table~\ref{tab:rw}); the elasticity's regression gives standard errors but needs long series. Our measure is not axiomatic and is numerically the OECD ratio on period means; its differences lie in the rows on averaging, uncertainty, validation, resolution, targets and reporting.}\label{tab:vs}
+\end{table}
+
+\clearpage
+\section{Simulation design, checks and resolution}\label{app:sim}
+\paragraph{Data-generating process.} For simulated country $i$ and year $t=2010,\dots,2019$ (population fixed at 1):
+\begin{align*}
+\ln Y_{i,t} &= \ln 100+\sum_{s\le t}\big(g_i+z_{i,s}\big)+\varepsilon^{Y}_{i,t},\\
+\ln E_{i,t} &= \ln 50+\sum_{s\le t}\big(g_i+0.7\,z_{i,s}-r_i\big)-a_i\max(t-2012,0)+\varepsilon^{E}_{i,t}+\lambda_i w_t .
+\end{align*}
+Growth $g_i\sim U(0,0.03)$ and true intensity decline $r_i\sim U(0,0.04)$ per year; $z_{i,s}=-u_i$ in the shock year (a permanent level shift) (probability 0.5, $u_i\sim U(0.02,0.08)$, the footprint responds with elasticity 0.7), else 0; $a_i=0.02$ for half the countries in the abrupt-decline condition, else 0. Noise $\varepsilon_{i,t}=\rho\,\varepsilon_{i,t-1}+\eta_{i,t}$ with $\eta_{i,t}\sim N(0,\sigma_i^2)$, independent for $Y$, $E$ and countries, $\rho=0.5$, $\sigma_i=0.0294\cdot\exp(0.4\,\xi_i)$, $\xi_i\sim N(0,1)$; $\sigma$ is set so that the median scatter of log intensity around a quadratic trend equals the real 0.0337. The common factor $w_t$ is AR(1) with the same $\rho$ and standard deviation 0 in the main case (0.02 in one condition), $\lambda_i\sim U(0.5,1.5)$. The main-case shock is in 2012, the last base year; the greenhouse-gas design used for estimator selection (2005--2019) had its shock in 2009. The true score is $D^{true}_i=1-\sum_{t\in T}E^{clean}_{i,t}/(I^{clean}_{0,i}\sum_{t\in T}Y^{clean}_{i,t})$ from the noise-free series with the same geometric-mean base. Missing values are not simulated. Metrics: Spearman correlation of $\hat D$ with $D^{true}$; root-mean-square error; coverage of $D^{true}$ by the calibrated 90\% interval; placebo false positives (all $r_i=0$, share with lower bound above 0).
+
+\paragraph{Stages and samples.} The validation proceeds in four stages, with disjoint samples: (1) estimator selection, 20 panels of 100 countries from the greenhouse-gas design (seeds 100--119), the base length being limited to 3 years by the footprint data; (2) calibration of $k$, one panel of 250 countries (seed 11, 300 draws); (3) validation, independent panels of 250 (seeds 12, 13), accuracy and resolution from 10 panels of 100 (seeds 200--209), conditions from 6 panels of 100 plus one of 250 each (seeds 300--305, 400--408), tiers from 20 panels of 31 (seeds 500--519); and (4) application, the frozen procedure on the real data. Selection and validation use different simulation designs of the same family; the comparison with end-point estimates and the condition checks were added after the first results.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Condition & \multicolumn{2}{c}{Spearman with truth} & \multicolumn{2}{c}{Coverage of 90\% interval} & \multicolumn{2}{c}{Mean width}\\
+ & period base & last-year base & raw & $k=1.6$ & raw & $k=1.6$\\
+\midrule
+Base case & 0.83 & 0.63 & 0.72 & 0.89 & 0.058 & 0.093\\
+Noise autocorrelation 0 & 0.89 & 0.66 & 0.85 & 0.98 & 0.060 & 0.096\\
+Noise autocorrelation 0.8 & 0.73 & 0.58 & 0.46 & 0.68 & 0.056 & 0.090\\
+No GDP shock & 0.83 & 0.64 & 0.70 & 0.89 & 0.060 & 0.095\\
+Shock in 2016 (evaluation period) & 0.83 & 0.63 & 0.69 & 0.91 & 0.063 & 0.101\\
+Common cross-country factor & 0.82 & 0.63 & 0.66 & 0.90 & 0.078 & 0.124\\
+Abrupt extra decline from 2013 & 0.86 & 0.71 & 0.63 & 0.87 & 0.060 & 0.096\\
+Strong GDP growth (2--5\%) & 0.83 & 0.63 & 0.69 & 0.92 & 0.059 & 0.095\\
+Weak GDP growth (0--1\%) & 0.82 & 0.62 & 0.62 & 0.88 & 0.061 & 0.097\\
+\bottomrule
+\end{tabular}
+\caption{Simulation conditions (one change at a time from the base case). The last-year base is a comparator estimator and differs from the two-point OECD version in Table~\ref{tab:rw}. Coverage standard error about 0.02. The base-case coverage of 0.89 comes from the condition runs; the 0.88 in Table~\ref{tab:sim} comes from the independent validation panels. In the real data the median lag-1 autocorrelation of residuals around the quadratic trend is $-0.12$, equal to the simulated value with $\rho=0.5$ ($-0.31$ for $\rho=0$, $-0.06$ for $\rho=0.8$).}\label{tab:cond}
+\end{table}
+
+\paragraph{Calibration cost.} In the base case, calibration raises coverage from 0.72 to 0.89 and the mean interval width from 0.058 to 0.093. On the real data (World Bank GDP) the number of countries with an interval above zero falls from 26 to 24, and the tiers change from 11 high / 13 low / 7 uncertain to 7 / 10 / 14 (7 countries change tier).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/fig_r14_resolution_curve.png}
+\caption{Probability that the estimated order of two countries is correct against their true difference in $D$ (simulated pairs, 10 panels of 100 countries); the dashed line is the normal-theory curve with the root-mean-square error 0.036 and independent errors. $\delta_{0.90}=0.06$, $\delta_{0.975}=0.10$.}\label{fig:res}
+\end{figure}
+
+\clearpage
+\section{Targets, rate scenarios and interval level}\label{app:targets}
+Table~\ref{tab:targets} documents the six benchmarks used in Section~\ref{sec:res.adeq}, and Table~\ref{tab:rates} reports the rate scenarios and the counts at the 95\% interval level referred to in the text.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Jurisdiction & Target as used & Original indicator & Base / target year; type & Adaptation here\\
+\midrule
+Flanders & $-30\%$ material footprint per capita (3-year moving average; a $-75\%$ target for 2050 is not used) & Material footprint per capita & 2012 / 2030; relative, per capita & Applied to RMC per capita\\
+Netherlands & $-15\%$ (interim $-6\%$ by 2030) & Domestic material input (primary and secondary materials; combusted fossil and biotic energy carriers excluded) & 2016 / 2035; relative, total & Footprint as proxy\\
+Finland & No rise above the 2015 level & Material footprint & 2015 / 2035; relative, total & Applied to RMC\\
+Japan & About 11 t per capita & Natural resource consumption per capita (material footprint) \cite{japan5} & Level / 2030; per capita & Applied to RMC per capita\\
+Germany & 6--8 t per capita; 8 t used & Material footprint & Level / 2045; per capita & Upper end of range\\
+Austria & 7 t per capita (a second target of 14 t per capita of domestic material consumption is not used) & Material footprint & Level / 2050; per capita & Applied to RMC per capita\\
+\bottomrule
+\end{tabularx}
+\caption{Policy-inspired benchmarks. All six are non-binding strategic guidance. Source for all rows: European Environment Agency overview of resource-use targets \cite{eea} (secondary source, the other national policy documents are not cited here). 
+The Japanese figure comes from the outline of Japan's Fifth Fundamental Plan \cite{japan5} (in Japanese), which gives a target of 11 t per capita for FY2030 against 11.5 t in 2020. 
+}\label{tab:targets}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrcc}
+\toprule
+ & \multicolumn{4}{c}{Countries at or above required rate (point)} & & \multicolumn{2}{c}{Classes (below / comp. / indet. / not comp.)}\\
+Benchmark & Main & Extended window & Rate $\times0.75$ & Rate $\times1.25$ & & 90\% & 95\%\\
+\midrule
+Flanders-type & 3 & 2 & 0 & 6 & & 0/0/6/25 & 0/0/6/25\\
+Netherlands-type & 11 & 14 & 7 & 17 & & 0/3/19/9 & 0/3/19/9\\
+Finland-type & 25 & 25 & 19 & 26 & & 15/6/6/4 & 15/5/9/2\\
+Japan-type & 6 & 6 & 4 & 7 & & 2/3/2/24 & 2/2/3/24\\
+Germany-type & 4 & 4 & 3 & 5 & & 0/2/5/24 & 0/1/6/24\\
+Austria-type & 5 & 4 & 3 & 5 & & 0/2/5/24 & 0/1/7/23\\
+\bottomrule
+\end{tabular}
+\caption{Scenarios at $g=1\%$. ``Extended window'' computes $r_{ach}$ from $D$ over 2013--19 plus 2022--24 (point estimates, effective distance from the base). The 95\% classes use a factor $k=1.65$ found by the same procedure as $k=1.6$ (its coverage on an independent panel was 0.92); with 95\% intervals 5 countries are in the high tier, 5 in the low tier and 21 are uncertain.}\label{tab:rates}
+\end{table}
+
+\section{Exact allocation of the avoided footprint}\label{app:alloc}
+Let $E_{k,c,t}$ be the footprint of material group $k$ and $s_{k,c}=\sum_{t\in B}E_{k,c,t}/\sum_{t\in B}E_{c,t}$ its share in the base period. Allocate the base intensity as $I_{0,k,c}=s_{k,c}\,I_{0,c}$ (so $\sum_k I_{0,k,c}=I_{0,c}$) and define the avoided footprint of group $k$ as $A_{k,c}=I_{0,k,c}\sum_{t\in T}Y_{c,t}-\sum_{t\in T}E_{k,c,t}$. Summing over groups gives $\sum_k A_{k,c}=I_{0,c}\sum_{t\in T}Y_{c,t}-\sum_{t\in T}E_{c,t}=D_c\,I_{0,c}\sum_{t\in T}Y_{c,t}$ exactly, with a numerical maximum relative error of $3\times10^{-7}$ over the 31 countries; the shares $A_{k,c}/\sum_kA_{k,c}$ add up to one. A group can have a negative share when its footprint grew faster than its allocated counterfactual. The shares in Section~\ref{sec:res.countries} use this allocation; median shares are 35\% fossil energy materials, 32\% non-metallic minerals, 15\% biomass and 10\% metal ores, with a negative contribution in 9, 4 and 4 countries for the last three groups; an earlier ratio-of-sums base gave nearly the same medians.
+
+\clearpage
+\section{Relation to circularity indicators}\label{app:circ}
+Figure~\ref{fig:circ} repeats the comparison of Section~\ref{sec:circ} with OWID GDP in place of World Bank GDP.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_r5_decoupling_vs_three_indicators.png}
+\caption{Footprint decoupling $D$ (2013--19, OWID GDP) against the change in the circular material use rate, the change in the recycling rate of municipal waste and the change in log resource productivity (left to right): Spearman correlations $0.02$, $0.28$ and $0.55$. The resource-productivity panel shows a partly mechanical association because both quantities are constructed from the same GDP and material flows; with World Bank GDP the corresponding correlation is $0.64$ (90\% interval $0.34$ to $0.84$). For the first two indicators the intervals of the OWID and World Bank (Figure~\ref{fig:circwb}) versions overlap.}\label{fig:circ}
+\end{figure}
+
+\clearpage
+\section{Pre-specified criteria and outcomes}\label{app:score}
+Table~\ref{tab:score} lists the criteria written down before a run that bear on the reported results, with their outcomes and the type of analysis. 
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+Check (threshold) & Result & Outcome & Type\\
+\midrule
+1. Coverage, placebo, ranking (0.85--0.95; $\le0.10$; $\ge0.80$) & 0.88, 0.04, 0.84 & met & primary\\
+2. Interval coverage before calibration ($\ge0.85$) & 0.82 (earlier design), 0.72 (final design) & failed, fixed post hoc & primary\\
+3. Resolution $\delta_{0.975}$ within $\pm25\%$ of 0.10 & 0.102 & met & primary\\
+4. Nine simulation conditions: mean-based beats last-year base; calibrated coverage 0.80--0.95 & 9 of 9; 7 of 9 (0.98 and 0.68) & met; failed & robustness\\
+5. Wrong high/low tier ($\le0.10$) & 0.035 & met & primary\\
+6. Window stability, $\tau\ge0.80$ (+2022; +2022--24) & 0.88; 0.798 & met; failed by 0.002 & robustness\\
+7. GDP source agreement, 31 countries ($\tau\ge0.90$) & 0.871 (Ireland) & failed & robustness\\
+8. Same, without Ireland and Hungary, 29 countries ($\tau\ge0.90$; largest difference in $D\le0.03$) & 0.911; 0.023 & met & robustness (post hoc)\\
+9. Adequacy ranking stable across $g$ ($\tau\ge0.80$) & $\ge0.996$ & met & robustness\\
+10. $D$ not tied to GDP growth (claimed only if $|\rho|\ge0.40$ and the interval excludes 0) & $\rho=-0.22$ ($-0.54$ to $0.11$) & not triggered & robustness\\
+11. Kendall $\tau$ of $D$ with the log--log elasticity (expected $\ge0.60$) & 0.27 & failed & comparison\\
+12. Holdout, four criteria; equal windows (lower bound $>0$ would mean persistence) & $\rho=-0.26$; $-0.15$, $-0.24$ & all failed; no persistence found & primary; exploratory\\
+13. Tier stability with 13 further countries (at most 5 of the 31 change tier) & 6 changed & failed & exploratory\\
+\bottomrule
+\end{tabularx}
+\caption{Pre-specified criteria and outcomes, with the type of analysis.}\label{tab:score}
+\end{table}
+
+\clearpage
+\section{Sensitivity check with 13 further countries}\label{app:ext}
+The Eurostat table on raw material consumption also reports 13 countries outside the 31-country sample, complete for 2010--2024: Bulgaria, Croatia, Cyprus, Malta and Romania (EU members outside the OECD), and Argentina, Brazil, China, India, Indonesia, Russia, Saudi Arabia and South Africa. 
+We repeat the main analysis for the extended sample of 44 countries with the same design (base 2010--2012, evaluation 2013--2019, World Bank GDP, calibration factor $k=1.6$ not refitted). 
+This is an exploratory check with criteria written before the run; it does not change the main design. The added countries differ in the quality of the underlying footprint estimates and in economic structure, 
+and several are far from the OECD in income and growth.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+ & Original 31 & Added 13 & All 44\\
+\midrule
+Countries with $D>0$ & 30 & 10 & 40\\
+Calibrated 90\% interval above 0 & 24 & 7 & 31\\
+Absolute decoupling, point estimate & 15 & 3 & 18\\
+Absolute decoupling, 90\% evidence & 7 & 1 & 8\\
+Tiers, 31-country median (high/low/uncertain) & 7/10/14 & -- & --\\
+Tiers, 44-country median (high/low/uncertain) & 9/6/16 & 4/6/3 & 13/12/19\\
+Median $D$ & 0.094 & 0.052 & 0.085\\
+\bottomrule
+\end{tabularx}
+\caption{Main results for the original and the extended sample (2013--19 against 2010--12, World Bank GDP). The 31-country tiers are those of the main analysis; the 44-country tiers are relative to the median of all 44 countries.}\label{tab:ext}
+\end{table}
+
+The scores of the original 31 countries do not change, since $D$ is computed country by country. Among the added countries, $D$ is highest in Malta (0.30), Cyprus (0.25), China and India (0.19 each) and lowest in Argentina ($-0.14$); only Cyprus has 90\% evidence of an absolute reduction, and China and India decouple in relative terms while their footprints rose by 17\% and 14\%. Four checks bear on the conclusions of the main text.
+
+\emph{Tiers.} Tiers are relative to the sample median, which falls from 0.094 to 0.085 when the added countries are included. Six of the 31 original countries change tier: Austria, Belgium, Norway and Sweden move from low to uncertain, and Finland and Greece from uncertain to high. This exceeds the pre-specified limit of five, so tier membership should be read as specific to the reference sample.
+
+\emph{Noise.} The calibration factor was derived from the scatter of the OECD series. The median residual standard deviation of log intensity around a trend is 0.038 for the added countries and 0.034 for the original ones, a ratio of 1.14 (the pre-specified flag was a ratio above 1.5). It is highest for Cyprus (0.10), Romania (0.09) and Malta and Bulgaria (0.06 each), small economies with irregular series, so the calibrated intervals are probably too narrow for these four.
+
+\emph{Resolution.} The spread of $D$ increases from a standard deviation of 0.073 to 0.090, and the share of country pairs whose scores differ by more than the resolution of 0.10 from 0.28 to 0.40. A broader sample is therefore somewhat easier to separate into groups, but this seemengly follows from heterogeneity, not from a better measurement.
+
+\emph{Persistence.} For the 44 countries the correlation between decoupling in 2013--2015 and in the later outcome window is 0.17 ($-0.08$ to $0.42$) for the first equal-window design and 0.16 ($-0.11$ to $0.40$) for the second. Both intervals include zero, so the conclusion of Section~\ref{sec:results} that we find no evidence of positive persistence stands. The 13 added countries alone show 0.63 (0.23 to 0.85) and 0.73 (0.42 to 0.90), but with 13 observations, heterogeneous series and no pre-specified claim, we regard this as a descriptive pattern to be tested in a larger sample, not as a finding. Three features argue against reading it as persistence. The 13 countries span very different income levels and growth rates, and the standard deviation of $D$ among them (0.12) is large relative to the typical half-width of the calibrated interval (0.05), so a correlation between two windows can arise from stable differences in economic structure, for example between catching-up and mature economies, which need not reflect the intensity trend that the benchmarks assume. The 13 are not a random sample of countries; they are those that the Eurostat table happens to report. And with 13 observations the interval is wide, while the 44-country estimates, which include the original 31 for which no persistence was found, remain close to zero.
+
+\end{document}

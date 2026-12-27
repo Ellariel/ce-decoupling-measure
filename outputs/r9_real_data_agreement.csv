@@ -1,0 +1,7 @@
+indicator,kendall_tau_vs_D,spearman_vs_D
+D_OECD,0.978,0.998
+D_N,0.978,0.998
+D_P,0.983,0.998
+D_Tapio_rank,0.475,0.582
+D_Diakoulaki,0.591,0.752
+D_OECD_endpoint(2012-19),0.501,0.652

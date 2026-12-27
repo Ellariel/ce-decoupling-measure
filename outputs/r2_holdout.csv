@@ -1,0 +1,9 @@
+,,mean_spearman,ci90_lo,ci90_hi
+holdout,D,0.394,0.225,0.52
+holdout,D_mean3,0.476,0.292,0.611
+holdout,orig,0.469,0.291,0.605
+holdout,naive_slope,0.473,0.284,0.605
+seen,D,0.108,-0.05,0.28
+seen,D_mean3,0.155,-0.025,0.32
+seen,orig,0.176,0.019,0.331
+seen,naive_slope,0.151,-0.032,0.318

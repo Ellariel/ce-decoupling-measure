@@ -1,0 +1,9 @@
+D variant,n,spearman_with_dCMU,p
+"material footprint (Eurostat RMC), 3-year mean",22,0.023,0.919
+"material footprint (Eurostat RMC), adopted estimator",22,0.075,0.74
+"DMC (Eurostat), 3-year mean",22,0.334,0.129
+"DMC (Eurostat), adopted estimator",22,0.205,0.36
+"DMC (OWID/UNEP), 3-year mean",22,0.334,0.129
+"DMC (OWID/UNEP), adopted estimator",22,0.234,0.294
+"GHG, 3-year mean",22,-0.385,0.077
+"GHG, adopted estimator",22,-0.277,0.212

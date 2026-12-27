@@ -1,0 +1,12 @@
+decoupling,circularity indicator,n,spearman,ci90_lo,ci90_hi,CI_excludes_0
+"D footprint W0 (2013-19), World Bank GDP",dCMU 2012-19 (pp),22,-0.051,-0.426,0.35,False
+"D footprint W0 (2013-19), World Bank GDP",CMU 2019 (%),22,-0.023,-0.389,0.32,False
+"D footprint W0 (2013-19), World Bank GDP",d recycling 2012-19 (pp),23,0.219,-0.106,0.551,False
+"D footprint W0 (2013-19), World Bank GDP",recycling 2019 (%),24,-0.184,-0.519,0.189,False
+"D footprint W0 (2013-19), World Bank GDP",dlog resource productivity (13-19 vs 10-12),24,0.642,0.341,0.835,True
+"D footprint W2 (2013-19+2022), World Bank GDP",dCMU 2012-19 (pp),22,-0.069,-0.446,0.31,False
+"D footprint W2 (2013-19+2022), World Bank GDP",dCMU 2012-22 (pp),22,-0.238,-0.581,0.16,False
+"D footprint W2 (2013-19+2022), World Bank GDP",CMU 2019 (%),22,-0.137,-0.531,0.253,False
+"D footprint W2 (2013-19+2022), World Bank GDP",d recycling 2012-19 (pp),23,0.088,-0.263,0.424,False
+"D footprint W2 (2013-19+2022), World Bank GDP",recycling 2019 (%),24,-0.288,-0.598,0.098,False
+"D footprint W2 (2013-19+2022), World Bank GDP",dlog resource productivity (13-19 vs 10-12),24,0.753,0.51,0.882,True

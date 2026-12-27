@@ -1,0 +1,5 @@
+,result
+"K1 Spearman(D, GDP growth)","-0.219 [-0.544, 0.106]; triggered: False"
+"supplementary: Spearman(D, footprint growth)","-0.763 [-0.868, -0.599]"
+"K2 annualised intensity decline, median (range), %/yr",1.96 (-2.56 to 5.53); share > 0: 0.97
+"K3 Kendall tau(D, 1 - beta) (expectation >= 0.60)","0.269 (Spearman 0.356), n = 31; median beta 0.45"

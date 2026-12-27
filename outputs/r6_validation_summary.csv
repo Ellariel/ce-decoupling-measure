@@ -1,0 +1,5 @@
+criterion,value,threshold,pass
+"G1 Kendall tau, World Bank vs OWID GDP (2013-19)",0.871,>= 0.90,False
+"G2 Kendall tau, V1 (2013-19+2022-24) vs V0",0.798,>= 0.80,False
+"Kendall tau, V2 (2013-24) vs V0",0.772,descriptive,info
+Countries in comparison,31.0,report,info

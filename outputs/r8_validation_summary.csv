@@ -1,0 +1,6 @@
+criterion,value,threshold,pass
+"E1 tau WB vs OWID without HUN, IRL",0.911,>= 0.90,True
+"E2 tau, WB windows",0.842,>= 0.80,True
+"E2 tau, OWID windows",0.906,>= 0.80,True
+E3 max |D_WB - D_OWID|,0.023,<= 0.03,True
+E4 holdout CI lower bound > 0,"-0.25 [-0.59, 0.08]",> 0,False

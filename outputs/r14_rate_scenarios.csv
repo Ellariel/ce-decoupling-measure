@@ -1,0 +1,7 @@
+target,n,required<=0,at/above required: main,extended window,rate x0.75,rate x1.25
+T-FL Flanders: -30% per capita vs 2012 by 2030,31,0,3,2,0,6
+T-NL Netherlands: -15% vs 2016 by 2035,31,0,11,14,7,17
+T-FI Finland: no rise above 2015 by 2035,31,3,25,25,19,26
+T-JP Japan: 11 t/cap by 2030,31,1,6,6,4,7
+T-DE Germany: 8 t/cap by 2045,31,0,4,4,3,5
+T-AT Austria: 7 t/cap by 2050,31,0,5,4,3,5

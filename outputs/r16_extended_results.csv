@@ -1,0 +1,45 @@
+iso_code,country,group,D,lo_cal,hi_cal,footprint_change_pt,abs_point,abs_evidence,tier
+MLT,Malta,added,0.3,0.206,0.34,-0.025,True,False,high
+CYP,Cyprus,added,0.249,0.095,0.347,-0.255,True,True,high
+TUR,Turkey,original 31,0.242,0.154,0.31,0.016,False,False,high
+POL,Poland,original 31,0.221,0.128,0.249,-0.086,True,False,high
+ITA,Italy,original 31,0.21,0.152,0.224,-0.218,True,True,high
+ESP,Spain,original 31,0.189,0.12,0.245,-0.16,True,True,high
+IND,India,added,0.186,0.133,0.225,0.138,False,False,high
+CHN,China,added,0.186,0.157,0.229,0.173,False,False,high
+PRT,Portugal,original 31,0.179,0.094,0.214,-0.173,True,True,high
+SVN,Slovenia,original 31,0.134,0.096,0.174,-0.071,True,True,high
+FIN,Finland,original 31,0.133,0.072,0.181,-0.115,True,True,high
+LUX,Luxembourg,original 31,0.127,0.074,0.15,-0.01,True,False,uncertain
+CZE,Czechia,original 31,0.125,0.09,0.143,-0.029,True,False,high
+CAN,Canada,original 31,0.122,0.066,0.166,-0.027,True,False,uncertain
+LTU,Lithuania,original 31,0.117,0.055,0.163,0.076,False,False,uncertain
+GRC,Greece,original 31,0.11,0.077,0.135,-0.195,True,True,high
+AUS,Australia,original 31,0.106,0.065,0.126,0.023,False,False,uncertain
+JPN,Japan,original 31,0.098,0.054,0.114,-0.039,True,False,uncertain
+DEU,Germany,original 31,0.094,0.071,0.118,-0.017,True,False,uncertain
+SVK,Slovakia,original 31,0.094,0.011,0.187,0.024,False,False,uncertain
+FRA,France,original 31,0.093,0.063,0.124,-0.042,True,True,uncertain
+IRL,Ireland,original 31,0.091,0.059,0.178,0.288,False,False,uncertain
+AUT,Austria,original 31,0.08,0.054,0.095,-0.025,True,False,uncertain
+BEL,Belgium,original 31,0.079,0.044,0.096,-0.024,True,False,uncertain
+ZAF,South Africa,added,0.072,0.046,0.106,0.011,False,False,uncertain
+KOR,South Korea,original 31,0.064,-0.006,0.107,0.093,False,False,uncertain
+SAU,Saudi Arabia,added,0.055,0.042,0.119,0.148,False,False,uncertain
+NLD,Netherlands,original 31,0.053,0.015,0.132,0.009,False,False,uncertain
+SWE,Sweden,original 31,0.053,0.005,0.1,0.046,False,False,uncertain
+HRV,Croatia,added,0.052,0.032,0.106,-0.012,True,False,uncertain
+MEX,Mexico,original 31,0.052,0.031,0.083,0.055,False,False,low
+LVA,Latvia,original 31,0.052,-0.049,0.144,0.114,False,False,uncertain
+NOR,Norway,original 31,0.039,-0.002,0.098,0.053,False,False,uncertain
+USA,United States,original 31,0.034,0.011,0.064,0.086,False,False,low
+IDN,Indonesia,added,0.031,-0.049,0.087,0.255,False,False,low
+GBR,United Kingdom,original 31,0.021,-0.011,0.07,0.087,False,False,low
+BGR,Bulgaria,added,0.018,-0.059,0.086,0.064,False,False,low
+EST,Estonia,original 31,0.017,-0.026,0.09,0.161,False,False,low
+DNK,Denmark,original 31,0.016,-0.057,0.052,0.066,False,False,low
+BRA,Brazil,added,0.012,-0.05,0.045,0.013,False,False,low
+RUS,Russia,added,-0.021,-0.079,0.04,0.091,False,False,low
+ROU,Romania,added,-0.028,-0.196,0.035,0.2,False,False,low
+HUN,Hungary,original 31,-0.137,-0.191,0.045,0.3,False,False,low
+ARG,Argentina,added,-0.142,-0.159,-0.082,0.167,False,False,low

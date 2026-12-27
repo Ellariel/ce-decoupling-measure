@@ -1,0 +1,9 @@
+,World Bank GDP
+countries,31
+lower bound > 0 (raw),26
+lower bound > 0 (calibrated),24
+tiers raw (high/low/uncertain),11/13/7
+tiers calibrated (high/low/uncertain),7/10/14
+mean interval width raw,0.06137147532557889
+mean width calibrated,0.09819436052092623
+tier changes,7

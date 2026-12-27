@@ -1,0 +1,39 @@
+iso_code,material footprint (Eurostat RMC),DMC (Eurostat),DMC (OWID/UNEP),GHG,country
+AUS,0.103,,0.038,0.113,Australia
+AUT,0.08,0.08,0.08,0.093,Austria
+BEL,0.088,0.104,0.107,0.124,Belgium
+CAN,0.123,,0.015,0.081,Canada
+CHE,,0.108,0.108,0.165,Switzerland
+CHL,,,0.065,0.059,Chile
+COL,,,0.056,0.047,Colombia
+CRI,,,0.109,0.104,Costa Rica
+CZE,0.131,0.117,0.121,0.178,Czechia
+DEU,0.093,0.09,0.094,0.12,Germany
+DNK,0.02,0.029,0.029,0.223,Denmark
+ESP,0.188,0.218,0.218,0.114,Spain
+EST,0.004,0.058,0.058,0.195,Estonia
+FIN,0.137,0.093,0.094,0.196,Finland
+FRA,0.094,0.08,0.075,0.132,France
+GBR,0.023,,0.098,0.249,United Kingdom
+GRC,0.114,0.123,0.123,0.128,Greece
+HUN,-0.134,-0.21,-0.219,0.18,Hungary
+IRL,-0.107,0.041,0.044,0.161,Ireland
+ISL,,-0.016,-0.039,0.154,Iceland
+ISR,,,-0.173,0.269,Israel
+ITA,0.208,0.237,0.237,0.147,Italy
+JPN,0.09,,,0.096,Japan
+KOR,0.056,,0.023,0.093,South Korea
+LTU,0.097,-0.006,-0.003,0.207,Lithuania
+LUX,0.129,-0.036,-0.036,0.238,Luxembourg
+LVA,0.057,0.019,0.019,0.203,Latvia
+MEX,0.075,,-0.747,0.126,Mexico
+NLD,0.049,0.162,0.161,0.124,Netherlands
+NOR,0.04,0.049,0.049,0.115,Norway
+NZL,,,,0.148,New Zealand
+POL,0.222,0.193,0.19,0.181,Poland
+PRT,0.182,0.142,0.142,0.047,Portugal
+SVK,0.09,0.134,0.134,0.169,Slovakia
+SVN,0.131,0.129,0.128,0.184,Slovenia
+SWE,0.046,-0.017,-0.018,0.207,Sweden
+TUR,0.24,0.23,0.212,0.122,Turkey
+USA,0.026,,0.055,0.127,United States

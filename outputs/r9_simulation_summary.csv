@@ -1,0 +1,15 @@
+truth,method,S1,S2,rmse
+T1 truth = D,D,0.836,0.974,0.038
+T1 truth = D,D_Diakoulaki,0.611,0.953,
+T1 truth = D,D_N,0.837,0.974,
+T1 truth = D,D_OECD,0.837,0.974,0.038
+T1 truth = D,D_OECD_endpoint,0.739,0.949,
+T1 truth = D,D_P,0.837,0.974,
+T1 truth = D,D_Tapio_rank,0.41,0.838,
+T2 truth = D_OECD,D,0.836,0.974,0.038
+T2 truth = D_OECD,D_Diakoulaki,0.612,0.953,
+T2 truth = D_OECD,D_N,0.837,0.974,
+T2 truth = D_OECD,D_OECD,0.837,0.974,0.038
+T2 truth = D_OECD,D_OECD_endpoint,0.739,0.949,
+T2 truth = D_OECD,D_P,0.837,0.974,
+T2 truth = D_OECD,D_Tapio_rank,0.41,0.838,

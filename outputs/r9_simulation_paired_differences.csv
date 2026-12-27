@@ -1,0 +1,13 @@
+truth,comparator,S1_D_minus_comparator,lo,hi,excludes_0
+T1 truth = D,D_OECD,-0.001,-0.001,-0.0,True
+T1 truth = D,D_N,-0.001,-0.001,-0.0,True
+T1 truth = D,D_P,-0.001,-0.001,-0.0,True
+T1 truth = D,D_Tapio_rank,0.426,0.391,0.461,True
+T1 truth = D,D_Diakoulaki,0.225,0.197,0.253,True
+T1 truth = D,D_OECD_endpoint,0.097,0.079,0.115,True
+T2 truth = D_OECD,D_OECD,-0.001,-0.001,-0.0,True
+T2 truth = D_OECD,D_N,-0.001,-0.001,-0.0,True
+T2 truth = D_OECD,D_P,-0.001,-0.001,-0.0,True
+T2 truth = D_OECD,D_Tapio_rank,0.426,0.391,0.461,True
+T2 truth = D_OECD,D_Diakoulaki,0.224,0.196,0.252,True
+T2 truth = D_OECD,D_OECD_endpoint,0.097,0.079,0.115,True

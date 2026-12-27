@@ -1,0 +1,32 @@
+iso_code,D,lo,hi,p_pos,lo_cal,hi_cal,country,tier,E_change,type,D_dmc_eurostat
+TUR,0.24,0.192,0.282,1.0,0.162,0.306,Turkey,high,0.016,relative,0.23
+POL,0.222,0.163,0.24,1.0,0.128,0.25,Poland,high,-0.086,absolute,0.193
+ITA,0.208,0.174,0.218,1.0,0.153,0.223,Italy,high,-0.218,absolute,0.237
+ESP,0.188,0.143,0.226,1.0,0.116,0.248,Spain,high,-0.16,absolute,0.218
+PRT,0.182,0.13,0.202,1.0,0.099,0.214,Portugal,high,-0.173,absolute,0.142
+FIN,0.137,0.099,0.166,1.0,0.076,0.184,Finland,uncertain,-0.115,absolute,0.093
+CZE,0.131,0.109,0.145,1.0,0.096,0.153,Czechia,high,-0.029,absolute,0.117
+SVN,0.131,0.104,0.155,1.0,0.088,0.17,Slovenia,high,-0.071,absolute,0.129
+LUX,0.129,0.098,0.142,1.0,0.078,0.149,Luxembourg,uncertain,-0.01,absolute,-0.036
+CAN,0.123,0.089,0.154,1.0,0.069,0.172,Canada,uncertain,-0.027,absolute,
+GRC,0.114,0.093,0.137,1.0,0.081,0.152,Greece,high,-0.195,absolute,0.123
+AUS,0.103,0.08,0.115,1.0,0.066,0.122,Australia,uncertain,0.023,relative,
+LTU,0.097,0.057,0.124,1.0,0.033,0.141,Lithuania,uncertain,0.076,relative,-0.006
+FRA,0.094,0.078,0.114,1.0,0.068,0.126,France,uncertain,-0.042,absolute,0.08
+DEU,0.093,0.082,0.108,1.0,0.075,0.117,Germany,uncertain,-0.017,absolute,0.09
+JPN,0.09,0.062,0.1,1.0,0.045,0.106,Japan,uncertain,-0.039,absolute,
+SVK,0.09,0.037,0.138,1.0,0.005,0.168,Slovakia,uncertain,0.024,relative,0.134
+BEL,0.088,0.067,0.097,1.0,0.055,0.103,Belgium,uncertain,-0.024,absolute,0.104
+AUT,0.08,0.062,0.088,1.0,0.051,0.094,Austria,uncertain,-0.025,absolute,0.08
+MEX,0.075,0.061,0.097,1.0,0.053,0.11,Mexico,uncertain,0.055,relative,
+LVA,0.057,-0.004,0.11,0.934,-0.04,0.142,Latvia,uncertain,0.114,relative,0.019
+KOR,0.056,0.01,0.078,0.988,-0.018,0.091,South Korea,low,0.093,relative,
+NLD,0.049,0.022,0.095,1.0,0.006,0.123,Netherlands,uncertain,0.009,relative,0.162
+SWE,0.046,0.009,0.077,0.982,-0.014,0.096,Sweden,low,0.046,relative,-0.017
+NOR,0.04,0.018,0.078,1.0,0.004,0.1,Norway,uncertain,0.053,relative,0.049
+USA,0.026,0.01,0.047,1.0,0.0,0.06,United States,low,0.086,relative,
+GBR,0.023,0.002,0.052,0.958,-0.011,0.07,United Kingdom,low,0.087,relative,
+DNK,0.02,-0.022,0.038,0.672,-0.047,0.048,Denmark,low,0.066,relative,0.029
+EST,0.004,-0.025,0.052,0.768,-0.043,0.081,Estonia,low,0.161,relative,0.058
+IRL,-0.107,-0.159,-0.028,0.01,-0.19,0.02,Ireland,low,0.288,none,0.041
+HUN,-0.134,-0.169,-0.021,0.014,-0.19,0.048,Hungary,low,0.3,none,-0.21

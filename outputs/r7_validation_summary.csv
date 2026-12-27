@@ -1,0 +1,6 @@
+criterion,value,threshold,pass
+"H1 early D predicts later D: Spearman, 90% CI lower bound > 0","-0.26 [-0.56, 0.07]",lower bound > 0,False
+H2 within 0.05 of best competitor,best: D with last-year baseline -0.10,rho_D >= best - 0.05,False
+"H3 alternative pair, same sign and rho >= 0.20",-0.15,>= 0.20,False
+"H4 Ireland excluded, CI lower bound > 0","-0.29 [-0.60, 0.08]",lower bound > 0,False
+C1 RMC = RMI - exports within 1%,465 country-years,all,True

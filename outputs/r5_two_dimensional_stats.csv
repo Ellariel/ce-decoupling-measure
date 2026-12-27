@@ -1,0 +1,12 @@
+decoupling,circularity indicator,n,spearman,ci90_lo,ci90_hi,CI_excludes_0
+D footprint W0 (2013-19),dCMU 2012-19 (pp),22,0.023,-0.36,0.418,False
+D footprint W0 (2013-19),CMU 2019 (%),22,0.06,-0.343,0.408,False
+D footprint W0 (2013-19),d recycling 2012-19 (pp),23,0.281,-0.047,0.572,False
+D footprint W0 (2013-19),recycling 2019 (%),24,-0.183,-0.509,0.214,False
+D footprint W0 (2013-19),dlog resource productivity (13-19 vs 10-12),24,0.554,0.171,0.837,True
+D footprint W2 (2013-19+2022),dCMU 2012-19 (pp),22,0.036,-0.339,0.417,False
+D footprint W2 (2013-19+2022),dCMU 2012-22 (pp),22,-0.145,-0.485,0.264,False
+D footprint W2 (2013-19+2022),CMU 2019 (%),22,0.118,-0.31,0.464,False
+D footprint W2 (2013-19+2022),d recycling 2012-19 (pp),23,0.227,-0.134,0.533,False
+D footprint W2 (2013-19+2022),recycling 2019 (%),24,-0.18,-0.521,0.204,False
+D footprint W2 (2013-19+2022),dlog resource productivity (13-19 vs 10-12),24,0.591,0.237,0.852,True
